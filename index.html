@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Порог · Архипелаг 0.6</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Порог · Архипелаг 0.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#081923;color:#fff2da;font:17px/1.48 system-ui}main{display:grid;grid-template-columns:52% 48%;min-height:100vh;min-height:100svh}aside{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;background:#18384a}svg{width:100%;height:100%;display:block}header,nav{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}header{top:5%;font:24px Georgia;letter-spacing:6px}nav{bottom:5%;gap:16px}nav span{flex:1;height:1px;background:#ffe2ae66}article{width:min(100%,620px);margin:auto;padding:40px 9%}small,nav,header b{font:600 11px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#f5cb91}h1{font:normal clamp(36px,4vw,60px)/1.04 Georgia;margin:17px 0}p,footer{color:#b7cdd3;white-space:pre-line}section{overflow-wrap:anywhere}button,input,textarea{font:inherit;text-align:left;width:100%;border:1px solid #33505d;color:inherit;background:#102936;padding:14px 17px;margin:5px 0;border-radius:12px}button{cursor:pointer;transition:.2s}button:hover,button:focus-visible,.selected{border-color:#eac18a;background:#1a3b46}button.go{background:#ffcf91;color:#122934;font-weight:650;text-align:center}button.go:hover{background:#ffe5bd}input,textarea{background:#05141d;resize:vertical}footer,.back{margin-top:14px;color:#90adaf;font-size:14px}.back{background:none;border:0;text-align:center;margin:3px 0;padding:9px}.choice{display:flex;gap:15px;align-items:center}.choice:before{content:attr(data-i);font:20px Georgia;color:#efbf81}strong{display:block;font:24px Georgia;margin-bottom:4px}em{display:block;font:14px/1.5 system-ui;color:#b9d1d6}blockquote{margin:14px 0;padding:4px 16px;border-left:2px solid #eaba79;font:italic 19px/1.4 Georgia;color:#ffdfb1;white-space:pre-line}output{display:block;text-align:center;font:56px Georgia;color:#ffd299;font-variant-numeric:tabular-nums}#boat{transition:transform 1.2s ease}#ship{animation:bob 4s ease-in-out infinite}#beam{transition:opacity 1.8s}.spark{animation:shine 3s ease-in-out infinite alternate}#sea{animation:drift 6s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(7px)}}@keyframes shine{to{opacity:.25}}@keyframes bob{50%{transform:translateY(-4px) rotate(3deg)}}
 @media(max-width:850px){main{display:block}aside{height:34vh;height:clamp(195px,34svh,360px);position:relative}article{padding:24px 20px}header{font-size:17px}nav,header b{font-size:10px}body{font-size:16px}h1{margin:9px 0}button{padding:12px}p{margin:10px 0}}
@@ -36,6 +36,17 @@ aside.wide{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-
 @keyframes glide{to{transform:translate(-145px,-55px)}}
 @media(max-width:400px){#wide,#ocean{padding:7px 9px;font-size:12px}header{letter-spacing:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rare{left:50%;border:1px solid #efc579;background:#153941;color:#ffdf91;box-shadow:0 0 24px #dda85044}
+#hiddenPin0{top:26%}#hiddenPin1{top:64%}
+.schools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center;margin:15px 0}
+.schools>div{display:grid;grid-template-rows:auto repeat(3,1fr);background:linear-gradient(90deg,transparent 49%,#587d84 50%,transparent 51%)}
+.schools small{background:#081923;padding:4px}.schools button{font-size:15px;text-align:center;padding:11px 6px;margin:9px 0;overflow-wrap:anywhere}
+.schools button:disabled{opacity:1;color:#92a4b2;background:#10202c}.schools button.trained{background:#134043;color:#ffdfa9;border-color:#dbb071}
+.schools em{margin-top:5px;font-size:13px}.storyLink{color:#ffdc95;border-color:#947350}
+summary{cursor:pointer;color:#ffce90;padding:12px 0}details{border-bottom:1px solid #244554;margin-bottom:8px}
+@media(max-width:850px){.rare{font-size:12px}}
+#quickSkills{width:auto;margin:0;padding:5px 10px;background:#102e3b;border-color:#96754f;color:#ffdc95;font:13px system-ui;letter-spacing:0}
+@media(max-width:850px){aside.map{height:clamp(355px,100vw,455px)}aside.map nav{bottom:1%}}
 </style>
 <main><aside>
 <svg id="story" viewBox="0 0 760 940" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Парусник на пути к острову">
@@ -82,7 +93,7 @@ aside.wide{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-
  </g>
 </g>
 <g id="flock" fill="none" stroke="#142c40" stroke-width="3" stroke-linecap="round"><path d="M297 287q15-3 22 8 4-14 20-16M350 254q10 0 15 7 6-10 15-10M385 294q15-5 24 6 5-12 15-13"/></g>
-<g id="celebrate"/><g id="event"></g>
+<g id="celebrate"/><g id="hiddenLand"/><g id="event"></g>
 <path id="route" d="M115 682C245 704 382 630 327 592S418 554 511 562" fill="none" stroke="#ffe0a2" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round"/>
 <g id="boat"><g id="ship"><path d="M-39 -14H40L24 0H-26Z" fill="#0c2532"/><path d="M-38 -14H39M-4 -14V-101" stroke="#efbc7c" stroke-width="3"/><path d="M-8 -95Q-18 -48 -42 -24L-8 -20ZM1 -85L38 -22H1Q14 -46 1 -85" fill="#ffedc5"/><g transform="translate(-30 -16)"><circle cy="-12" r="5" fill="#ffcf96"/><path id="coat" fill="#ffc26b" d="M-8 1Q-7-13 0-8Q7-13 8 1ZM-7-13Q0-25 7-13Z"/></g><path id="emblem" d="M-19-49L-15-42 -19-35 -23-42Z" fill="#c37238"/><path id="pennants" d="M-4-86L-23-80 -4-75Z" fill="#96eadc"/><circle id="medallion" cx="-4" cy="-105" r="5" fill="#ffdb72"/><path id="flag" fill="#ff8864" d="M-5 -101L-34 -94 -5 -89Z"/><path d="M-44 4H31M-19 10H40" stroke="#fdd592" stroke-width="2"/></g></g>
 <path fill="#071c29" d="M-2000 657H82V672H70V722H60V672H-2000ZM-2000 746L0 710 119 820 226 863 373 940V2100H-2000ZM2200 780L760 713 675 809 493 940V2100H2200Z"/>
@@ -90,7 +101,7 @@ aside.wide{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-
 <defs><pattern id="lines" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 72V0H72" stroke="#90c0b9" opacity=".17" fill="none"/></pattern><radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="f"><rect width="760" height="640" fill="url(#fade)"/></mask></defs>
 <rect width="760" height="640" fill="url(#lines)" mask="url(#f)"/>
 <g transform="translate(375 316) scale(.75)" stroke="#efcc97" fill="none" opacity=".85"><circle r="53"/><circle r="45" stroke-dasharray="2 6"/><path d="M0-68L8-9 64 0 8 9 0 68 -8 9 -64 0 -8-9Z"/><path d="M0-68V0L-8-9ZM64 0H0L8-9ZM0 68V0L8 9ZM-64 0H0L-8 9Z" fill="#efcc97"/><text y="-80" text-anchor="middle" fill="#efcc97" font-size="24">С</text></g>
-<g id="chart"/></svg><button class="pin" id="pin0"></button><button class="pin" id="pin1"></button><button class="pin" id="pin2"></button><button class="pin" id="pin3"></button></div></div><header>ПОРОГ<button id="wide">Панорама</button><button id="ocean" aria-pressed="false">Море · выкл</button></header><nav></nav></aside><article><section aria-live="polite"></section><footer>Поля можно пропустить. Записи исчезнут при перезагрузке страницы.</footer></article></main>
+<g id="chart"/></svg><button class="pin" id="pin0"></button><button class="pin" id="pin1"></button><button class="pin" id="pin2"></button><button class="pin" id="pin3"></button><button class="pin rare" id="hiddenPin0" hidden></button><button class="pin rare" id="hiddenPin1" hidden></button></div></div><header>ПОРОГ<button id="wide">Панорама</button><button id="ocean" aria-pressed="false">Море · выкл</button></header><nav></nav></aside><article><section aria-live="polite"></section><footer>Поля можно пропустить. Записи исчезнут при перезагрузке страницы.</footer></article></main>
 <div id="sailing" aria-hidden="true"><div><small>Порог　 /　 Архипелаг</small><div id="destination"></div><svg viewBox="0 0 360 80"><path d="M15 61H345" stroke="#80b4b1" stroke-dasharray="3 7"/><g id="transit" fill="#ffdc99"><path d="M160 53H200L192 61H167ZM178 16V50H157ZM182 22V50H199Z"/></g></svg></div></div>
 <script>
 const q=[
@@ -207,6 +218,10 @@ function meeting(){
   ][land]+'"/><path fill="#ffc996" d="M29 30Q39 34 48 26L54 40L50 42L49 48L42 49L40 55L30 48Z"/><circle cx="46" cy="36" r="1.5" fill="#122636"/></svg><div><strong>'+name+'</strong><em>'+role+'</em></div>'
   add('p','«'+line+'»')
   inventory()
+  if(learned.has(3)){
+   const d=add('details','')
+   d.innerHTML='<summary>Чтение воды · сравнить пути</summary><p>'+[detours[land].scene,scenes()[2]].map(s=>s[0]+' — '+s[1]).join('<br><br>')+'</p>'
+  }
   btn(actions[a[0]][0]+' → '+detours[land].scene[0],()=>{route='side';play()},'go')
   btn('Остаться на курсе → '+scenes()[2][0],()=>{route='direct';play()})
   btn('← Изменить второй ход',undo,'back')
@@ -220,8 +235,8 @@ function add(t,s){let x=document.createElement(t);x.textContent=s;el('section').
 function btn(s,f,c=''){let b=add('button',s);b.onclick=f;b.className=c;return b}
 function field(s,v=''){let x=add('textarea','');x.rows=2;x.placeholder=s;x.value=v;x.maxLength=300;x.setAttribute('aria-label',s);return x}
 function page(k,t,p='',done=false){
-if(wide)expandScene(false);paint(done)
-el('#stage').style.display=land===3?'':'none';el('#coat').setAttribute('fill',colors[captain]);el('#flag').setAttribute('fill',colors[captain]);atlas.hidden=true;el('aside').className='';el('#story').style.display='';el('#fork').style.display=land===2?'':'none';el('footer').textContent='Личные записи исчезнут при перезагрузке. '+(storageOK?'На устройстве сохраняются только острова, карты и выбор капитана.':'Прогресс доступен только в этой вкладке.');clearInterval(timer);el('section').innerHTML=''
+if(wide)expandScene(false);paint(done);el('#hiddenLand').style.display='none';el('#beam').style.display=''
+el('#stage').style.display=land===3?'':'none';el('#coat').setAttribute('fill',colors[captain]);el('#flag').setAttribute('fill',colors[captain]);atlas.hidden=true;el('aside').className='';el('#story').style.display='';el('#fork').style.display=land===2?'':'none';el('footer').textContent='Личные записи исчезнут при перезагрузке. '+(storageOK?'На устройстве сохраняются только игровой прогресс и выбор капитана.':'Прогресс доступен только в этой вкладке.');clearInterval(timer);el('section').innerHTML=''
 el('#tower').style.display=land?'none':'';el('#alt').style.display=land===1?'':'none'
 el('#beam').setAttribute('transform',land===3?'translate(-19 70)':land===2?'translate(-22 60)':land?'translate(20 75)':'')
 el('#beam path').style.display=land?'none':'';el('#beam').style.opacity=done?1:.08+a.length*.04
@@ -300,13 +315,130 @@ function hero(){
 
 const key='porog-v3-marks',visited=new Set(),deck=new Set()
 let storageOK=true
-try{let [v,d,c]= JSON.parse(localStorage.getItem(key)||'[[],[]]');if([0,1,2].includes(c))captain=c;v.forEach(i=>visited.add(i));d.forEach(i=>deck.add(i))}catch(e){storageOK=false}
+// The chart records only unlocked skills and numeric ending IDs.
+const scraps=[
+ 'Ива отдаёт тебе промасленный конверт. «Если в полночь маяк ответит самому себе, ищи второй огонь под водой». В углу знакомая подпись — мама.',
+ 'Под рубанком Льва лежит лист с рисунком твоей первой лодки. «Мы строили её вместе. Помнишь полую мачту? В ней спрятан ключ».',
+ 'Мира достаёт из сумки недоставленную открытку. «У западных скал дождись отлива. Там, где обнажится дорога, я оставила наш старый дом».',
+ 'Рада разворачивает бумажного кита. Сквозь тонкую бумагу проступают слова. «На обороте карты осталось место для твоей истории».'
+]
+const prologue='В детстве вы с мамой рисовали карты за кухонным столом. Она отмечала глубины, а за тобой оставались названия островов. Сегодня из её старого тубуса выпала карта с четырьмя вырезанными окнами. В каждом порту кто-то хранит кусочек бумаги.'
+const talents=[
+ ['Оптика','Ещё одно использование подзорной трубы в каждом путешествии.'],
+ ['Звёздный курс','Открывает Остров отражений.'],
+ ['Полярная звезда','Открывает третий финал на Острове отражений.'],
+ ['Чтение воды','При встрече с наставником можно заранее прочитать оба испытания.'],
+ ['След отлива','Открывает Остров прилива.'],
+ ['Хранитель ключа','Открывает третий финал на Острове прилива.']
+]
+const learned=new Set(),endings=new Set()
+const secrets=[
+ {name:'Остров отражений',intro:'Над чёрной водой вспыхивает маяк. На мгновение из глубины ему отвечает другой. Точно так, как на полях маминой карты.',
+  first:['Нырнуть взглядом в отражение','Направить фонарь в небо'],
+  next:['Внизу видна стеклянная крыша. Когда лодка касается её конька, поднимается лестница в обсерваторию. Внутри — мамин телескоп.','Купол обсерватории поворачивается за лучом. Механическая птица приносит тебе на палубу медную зрительную трубу.'],
+  second:['Найти созвездие детства','Рассмотреть далёкий берег'],
+  clues:['Семь звёзд сложились в бумажного кита. На его хвосте мерцает точка. Это твоя лодка.','В окне далёкого дома горит лампа. За столом девочка рисует карту и никак не может начать.'],
+  prompt:'В механизме есть место для одной линзы. Куда направить её свет?',
+  choices:['Указать путь к дому','Осветить открытое море','Зажечь созвездие над всем архипелагом'],
+  finals:[['Окно на берегу','Луч скользит по крышам. В каждом окне на секунду появляется силуэт кита. В эту ночь все лодки находят дорогу домой.'],['За краем листа','Свет уходит за последнюю отметку глубины. Ты переворачиваешь карту и рисуешь на чистой стороне первый мыс.'],['Семь огней','Ты вставляешь полярную линзу. Семь лучей ложатся на воду. С разных островов выходят лодки и впервые встречаются в центре созвездия.']]},
+ {name:'Остров прилива',intro:'Море отступает от западных скал. К дому с синей крышей ведут ступени, поросшие водорослями. У порога стоят твои детские сапоги.',
+  first:['Пройти через кухню','Открыть сарай с лодками'],
+  next:['На кухне всё тот же круглый стол. Под клеёнкой лежит незаконченная карта бухты.','На боку старой лодки вырезана береговая линия. На месте бухты оставлен пробел.'],
+  second:['Обвести берег по памяти','Выйти на скалы и посмотреть заново'],
+  clues:['Карандаш сам находит тропу к песчаной косе. Здесь вы когда-то запускали кораблики из коры.','За годы море вымыло в скале арку. Через неё теперь видно освещённые окна соседней деревни.'],
+  prompt:'Вода уже на нижней ступеньке. На столе лежит табличка для двери. Что на ней написать?',
+  choices:['«Дом картографа»','«Открытая мастерская»','Достать из мачты ключ от второго причала'],
+  finals:[['Тихая гавань','В доме снова пахнет бумагой. Вечером ты дописываешь первую карту и оставляешь на столе второй карандаш.'],['За общим столом','Утром приходят рыбаки, дети и почтальонка. К полудню на одной карте уже восемь почерков.'],['Дом двух морей','Ключ из мачты открывает ставни со стороны воды. За ними второй причал. Ты вешаешь старую вывеску между дверями. Теперь в дом можно попасть с обоих берегов.']]}
+]
+const finished=i=>[0,1,2].some(j=>endings.has(i*3+j))
+const available=i=>finished(i)||learned.has(i*3+1)
+const points=()=>level()+Number(finished(0))+Number(finished(1))-learned.size
+const complete=()=>level()===4&&finished(0)&&finished(1)
+function buy(i){
+ if(!talents[i]||learned.has(i)||points()<1||(i%3&&!learned.has(i-1)))return
+ learned.add(i);persist()
+}
+function restore(){
+ try{
+  const [v,d,c,l=[],f=[]]=JSON.parse(localStorage.getItem(key)||'[[],[]]')
+  const valid=(xs,n)=>Array.isArray(xs)?xs.filter(i=>Number.isInteger(i)&&i>=0&&i<n):[]
+  valid(v,4).forEach(i=>visited.add(i));valid(d,4).forEach(i=>deck.add(i))
+  if([0,1,2].includes(c))captain=c
+  valid(f,6).forEach(i=>endings.add(i))
+  for(const i of valid(l,6).sort())if(points()>0&&(!(i%3)||learned.has(i-1)))learned.add(i)
+ }catch(e){storageOK=false}
+}
+function skills(){
+ page('Навыки · свободно '+points(),'Две школы','Каждый новый остров даёт одно очко. Выбери навык за одно очко. В каждой ветке двигайся сверху вниз.')
+ const row=add('div','');row.className='schools'
+ for(let n=0;n<2;n++){
+  const column=add('div','');row.append(column)
+  column.innerHTML='<small>'+['Звёзды','Приливы'][n]+'</small>'
+  for(let i=n*3;i<n*3+3;i++){
+   const b=btn('',()=>{buy(i);skills()})
+   b.disabled=learned.has(i)||points()<1||!!(i%3&&!learned.has(i-1))
+   b.className=learned.has(i)?'trained':''
+   b.innerHTML='<b>'+(learned.has(i)?'✓ ':'')+talents[i][0]+'</b><em>'+talents[i][1]+'</em>'
+   column.append(b)
+  }
+ }
+ btn('К тайным островам',chronicle,'go')
+ if(learned.size)btn('Вернуть все очки',()=>{learned.clear();persist();skills()},'back')
+ btn('← На карту',home,'back')
+}
+function chronicle(){
+ page('История · '+level()+' / 4 фрагмента','Карта матери',prologue)
+ if(complete())add('blockquote','На просвет четыре листка складываются в портрет. За кухонным столом вы вдвоём. Под рисунком маминой рукой выведено «Теперь ты знаешь дорогу. Нарисуй её для кого-нибудь ещё».')
+ secrets.forEach((s,i)=>{
+  let b=btn(available(i)?s.name+' · '+[0,1,2].filter(j=>endings.has(i*3+j)).length+' / 3':'Нужен навык «'+talents[3*i+1][0]+'»',()=>voyage(i,[]))
+  b.disabled=!available(i)
+  s.finals.forEach(([title,line],j)=>{if(endings.has(i*3+j)){let d=add('details','');d.innerHTML='<summary>'+title+'</summary><p>'+line+'</p>'}})
+ })
+ btn('Дерево навыков · '+points()+' очк.',skills,'go')
+ btn('← На карту',home,'back')
+ titles.forEach((t,i)=>{add('small',t);add('p',visited.has(i)?scraps[i]:'Фрагмент ещё не найден.')})
+}
+function voyage(i,path){
+ if(!available(i))return
+ const s=secrets[i],n=path.length
+ if(n===0)transition(s.name)
+ if(n===3){
+  if(path[2]===2&&!learned.has(3*i+2))return
+  const id=i*3+path[2],fresh=!finished(i),[title,line]=s.finals[path[2]]
+  endings.add(id);persist()
+  page(s.name+' · финал',title,line,true)
+  log.push([s.name,s.first[path[0]],s.second[path[1]],s.choices[path[2]],title,line].join('\n'))
+  if(fresh)add('blockquote','Первое возвращение · +1 очко навыков')
+  if(complete())add('p','Карта собрана. В истории капитана открыто последнее послание.')
+  btn('Прочитать историю',chronicle,'go');btn('Скачать дневник',save);btn('На карту',home)
+ }else{
+  page('Тайный маршрут · '+(n+1)+' / 3',s.name,[s.intro,s.next[path[0]],s.clues[path[1]]+'\n\n'+s.prompt][n])
+  if(n===2)add('blockquote',path[0]===0?['С купола виден весь архипелаг.','Детская карта осталась на столе.'][i]:['Птица всё ещё ждёт у борта.','Со двора доносится скрип старых вёсел.'][i])
+  ;[s.first,s.second,s.choices][n].forEach((choice,j)=>{
+    const lock=j===2&&!learned.has(i*3+2)
+    btn(lock?'Нужен навык «'+talents[i*3+2][0]+'»':choice,()=>voyage(i,[...path,j])).disabled=lock
+  })
+  btn(n?'← Назад':'← К истории',()=>n?voyage(i,path.slice(0,-1)):chronicle(),'back')
+ }
+ el('#hiddenLand').style.display=''
+ el('#hiddenLand').setAttribute('transform',i?'translate(0 0)':'translate(0 -8)')
+ el('#hiddenLand').innerHTML=i?cottage:observatory
+ for(const name of ['tower','alt','fork','stage','cape','forge','arch','festival','beam'])el('#'+name).style.display='none'
+ palettes[i?1:3].forEach((color,j)=>el('#tone'+j).setAttribute('stop-color',color))
+ el('#story').setAttribute('aria-label',s.name)
+ el('nav').textContent=s.name+' · '+Math.min(3,n+1)+' / 3'
+ const line=el('#route'),pt=line.getPointAtLength(line.getTotalLength()*n/3)
+ el('#boat').style.transform='translate('+pt.x+'px,'+pt.y+'px)'
+}
+const cottage='<path fill="#243b54" d="M470 481V392L536 340 603 392V450Z"/><path d="M450 400L536 321 620 397 602 402 536 349 471 407Z" fill="#3972ad"/><path fill="#ffd89a" d="M490 404h22v28h-22zm42 4h26v47h-26zm40-4h18v27h-18Z"/><path d="M531 461L437 529M550 461L456 529" stroke="#efbc7a" stroke-width="8" stroke-dasharray="5 3"/>'
+const observatory='<path d="M461 479V383A80 80 0 0 1 621 383V447Z" fill="#13283b"/><path d="M458 383A83 83 0 0 1 624 383Z" fill="#517299"/><path d="M541 307V381M456 384H626M462 411H615" stroke="#fdd79c" stroke-width="6"/><path d="M542 354L448 267" stroke="#efbe89" stroke-width="26"/><circle cx="448" cy="267" r="52" fill="url(#halo)" class="spark"/><g fill="#ffdd97"><circle cx="497" cy="436" r="9"/><circle cx="541" cy="436" r="9"/><circle cx="585" cy="436" r="9"/></g>'
 function record(){visited.add(land);deck.add(mode);persist()}
-function persist(){try{localStorage.setItem(key,JSON.stringify([[...visited],[...deck],captain]))}catch(e){storageOK=false}}
+function persist(){try{localStorage.setItem(key,JSON.stringify([[...visited],[...deck],captain,[...learned],[...endings]]))}catch(e){storageOK=false}}
 const atlas=el('#atlas'),ocean=el('#ocean')
 const tiers=['Юнга','Матрос','Штурман','Старпом','Капитан архипелага']
 const level=()=>Math.min(4,visited.size)
-const charges=()=>1+Math.floor(level()/2)
+restore()
+const charges=()=>1+Math.floor(level()/2)+Number(learned.has(0))
 const used=new Set()
 const remaining=()=>charges()-used.size
 let wide=false,flight=null,oldScroll=0
@@ -373,13 +505,20 @@ chart+='<g data-island="'+i+'" style="cursor:pointer" transform="translate('+x+'
 for(let j=0;j<8;j++)chart+='<use href="#pine" transform="translate('+(j*13-49)+' '+(-12+Math.sin(j*2)*9)+') scale(.48)" fill="#112e39"/>'
 chart+='<circle cy="-12" r="31" fill="#0b2331" stroke="#ffda91" stroke-width="3"/><text y="-1" text-anchor="middle" fill="#ffe2aa" font-size="33">'+(closed?'?':visited.has(i)?'✓':'0'+(i+1))+'</text></g>'
 })
+secrets.forEach((s,i)=>{
+ const b=el('#hiddenPin'+i);b.hidden=!available(i);b.onclick=()=>voyage(i,[])
+ b.textContent=(finished(i)?'✓ ':'')+(i?'Прилив':'Отражения')
+})
 el('#chart').innerHTML=chart
 for(let i=0;i<4;i++){let b=el('#pin'+i);b.disabled=locked(i);b.onclick=()=>enter(i);b.textContent=titles[i]}
 }
-function home(){if(a.length===5)transition('Архипелаг');route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Пять решений в море и один шаг в реальной жизни.')
+function home(){if(a.length===5)transition('Архипелаг');route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Мама оставила тебе карту с четырьмя вырезанными окнами. В каждом порту хранится её фрагмент.')
 el('aside').className='map';atlas.hidden=false;el('#story').style.display='none';makeMap()
-el('nav').innerHTML='Карта<span></span>Пройдено '+visited.size+' / 4'
+el('nav').innerHTML='<button id="quickSkills">Навыки · '+points()+'</button><span></span>Острова '+(level()+Number(finished(0))+Number(finished(1)))+' / 6'
+el('#quickSkills').onclick=skills
 titles.forEach((s,i)=>{let b=btn('',()=>enter(i));b.disabled=locked(i);b.innerHTML='<strong>'+(visited.has(i)?'✓ ':'0'+(i+1)+'　')+s+'</strong><em>'+['Хочу начать, но всё откладываю','Начал и застрял на полпути',b.disabled?'Откроется после первого путешествия':'Не могу выбрать между двумя путями',b.disabled?'Откроется после двух разных островов':'Боюсь показать свою работу'][i]+'</em>'})
+btn('Карта матери · '+level()+' / 4 фрагмента',chronicle,'storyLink')
+btn('Дерево навыков · '+points()+' очк.',skills)
 btn('Капитан '+crew[captain]+'　✦ '+awards().length+' / 5',hero)
 btn('Коллекция карт　'+deck.size+' / 4',collection,'go')
 if(log.length)btn('Скачать дневник · '+log.length,save)
@@ -439,10 +578,11 @@ let note=[goal,names[mode]+' · '+step,x.value&&'Наблюдение — '+x.va
 log.push([titles[land],guides[land][0]+' · '+weather[chance][0]+' · '+gear[a[0]]+' · '+(route==='side'?actions[a[0]][0]:'Остаться на курсе'),...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),note].join('\n\n'))
 const previous=awards(),oldLevel=level();let unlocked=!visited.size,newCard=!deck.has(mode);record();page('Дневник · '+titles[land],land===3?'Первый показ состоялся':land===2?'Звезда зажглась':land?'В окнах горит свет':'Маяк зажжён',note,true)
 add('blockquote',guides[land][0]+' · «'+(route==='side'?['Завтра проверю крепление третьего колокола. Спасибо за разведку.','Теперь в твоей лодке есть частичка моей.','Нарисуешь мне новый рукав на карте?','Грот всё ещё повторяет твои слова.']:['Твой огонь видно с самой отмели.','Завтра с утра можем выйти вместе.','Теперь ты тоже знаешь дорогу к почте.','А я ведь тоже волнуюсь перед каждым выходом.'])[land]+'»')
+if(level()>oldLevel){add('p',scraps[land]);add('small','+1 очко навыков · на карте')}
 if(level()>oldLevel)add('blockquote','Новое звание · '+tiers[level()]+(level()%2===0?'\nПодзорная труба теперь доступна '+charges()+' раза за путешествие.':''))
 for(const badge of awards())if(!previous.includes(badge))add('p','✦ Новая награда · '+badge[0])
 if(visited.size===2&&!previous.includes(badges[1]))add('blockquote','На карте открылся Остров эха.')
-if(unlocked)add('blockquote','На карте появился Остров развилки.');if(newCard)add('p','В коллекции новая карта «'+cards[mode]+'».');btn('Скачать дневник',save,'go');btn('Карта островов',home)},'go')}
+if(unlocked)add('blockquote','На карте появился Остров развилки.');if(newCard)add('p','В коллекции новая карта «'+cards[mode]+'».');btn('Скачать дневник',save,'go');btn('Карта островов',home);btn('История капитана',()=>{a=[];route=null;goal='';draft=[];chronicle()})},'go')}
 function save(){let b=document.createElement('a');b.href=URL.createObjectURL(new Blob(['\ufeffПОРОГ\n\n'+log.join('\n\n✦\n\n')],{type:'text/plain;charset=utf-8'}));b.download='Porog-diary.txt';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)}
 home()
 </script></html>
