@@ -13,7 +13,8 @@ class Element{
 }
 const elements={}
 const document={createElement:t=>new Element(t),querySelector:t=>elements[t]??=new Element(t)}
-const localStorage={getItem(){},setItem(k,data){assert.match(data,/^\[\[[0-3,]*\],\[[0-3,]*\],[0-2]\]$/)}}
+let saved=''
+const localStorage={getItem(){return saved},setItem(k,data){saved=data}}
 test('Every route, all five choices, undo, timer, collection and journal',()=>{
   vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
   const click=i=>el('section').items.filter(x=>x.tag==='button').at(i).onclick()
@@ -52,6 +53,23 @@ test('Every route, all five choices, undo, timer, collection and journal',()=>{
   }
   home();click(0);click(0);click(4);click(0);click(4);click(1);click(0);click(4)
   assert.equal(remaining(),0)
-  assert.equal(awards().length,5);assert.equal(deck.size,4);assert.equal(visited.size,4);collection();assert.equal(log.length,8192)
+  assert.equal(points(),4)
+  buy(2);assert.equal(learned.size,0)
+  ;[0,1,3,4].forEach(buy);assert.equal(points(),0)
+  assert.equal(charges(),4)
+  voyage(0,[0,1,2]);assert.equal(endings.size,0)
+  voyage(0,[0,1,0]);assert.equal(points(),1)
+  voyage(0,[0,1,0]);assert.equal(points(),1)
+  voyage(1,[0,0,1]);assert.equal(points(),2)
+  buy(2);buy(5);assert.equal(points(),0)
+  for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++)for(let z=0;z<3;z++){
+    voyage(i,[]);click(j);click(k);click(z)
+    assert(log.at(-1).includes(secrets[i].finals[z][0]))
+  }
+  assert.equal(endings.size,6);assert(complete())
+  learned.clear();endings.clear();restore()
+  assert.equal(learned.size,6);assert.equal(endings.size,6)
+  learned.clear();assert.equal(points(),6);assert(available(0)&&available(1))
+  assert.equal(awards().length,5);assert.equal(deck.size,4);assert.equal(visited.size,4);collection();assert.equal(log.length,8219)
   `,{document,localStorage,innerWidth:1280,innerHeight:800,scrollTo(){},setInterval(){},clearInterval(){},assert})
 })
