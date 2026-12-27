@@ -13,19 +13,29 @@ class Element{
 }
 const elements={}
 const document={createElement:t=>new Element(t),querySelector:t=>elements[t]??=new Element(t)}
-const localStorage={getItem(){},setItem(k,data){assert.match(data,/^\[\[[0-2,]*\],\[[0-3,]*\]\]$/)}}
+const localStorage={getItem(){},setItem(k,data){assert.match(data,/^\[\[[0-3,]*\],\[[0-3,]*\],[0-2]\]$/)}}
 test('Every route, all five choices, undo, timer, collection and journal',()=>{
   vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
   const click=i=>el('section').items.filter(x=>x.tag==='button').at(i).onclick()
   assert(el('#pin2').disabled)
-  for(let n=0;n<3;n++)for(let branch=0;branch<2;branch++){
+  assert(el('#pin3').disabled)
+  hero()
+  el('section').items.find(x=>x.className==='crew').items[2].onclick()
+  assert.equal(captain,2)
+  home();click(0);click(0);click(0);click(1);click(0);click(4)
+  assert.equal(peek,'side')
+  assert(el('section').items.some(x=>x.textContent.includes('Итог — ')))
+  click(-1);click(1)
+  assert(!el('section').items.some(x=>x.textContent.includes('Итог — ')))
+  assert.equal(awards().length,0)
+  for(let n=0;n<4;n++)for(let branch=0;branch<2;branch++){
     for(let j=0;j<1024;j++){
-      home();click(n);click(0)
+      home();assert.equal(el('#pin3').disabled,visited.size<2);click(n);click(0);assert.equal(peek,-1)
       click(j&3);click(j>>2&3)
       assert.equal(route,null)
       click(branch);click(-1);assert.equal(route,null)
       click(branch);assert.equal(route,branch?'direct':'side')
-      assert.equal(scenes()[2][0],branch?[q,repair,strait][n][2][0]:detours[n].scene[0])
+      assert.equal(scenes()[2][0],branch?[q,repair,strait,echoIsland][n][2][0]:detours[n].scene[0])
       for(let i=2;i<5;i++)click(j>>(2*i)&3)
       assert.equal(a.length,5)
       assert(result(4))
@@ -35,6 +45,6 @@ test('Every route, all five choices, undo, timer, collection and journal',()=>{
       assert(log.at(-1).includes(scenes()[2][0]))
     }
   }
-  assert.equal(deck.size,4);assert.equal(visited.size,3);collection();assert.equal(log.length,6144)
+  assert.equal(awards().length,5);assert.equal(deck.size,4);assert.equal(visited.size,4);collection();assert.equal(log.length,8192)
   `,{document,localStorage,innerWidth:1280,innerHeight:800,scrollTo(){},setInterval(){},clearInterval(){},assert})
 })
