@@ -380,7 +380,7 @@ function meeting(){
 }
 function undo(){
   if(a.length===2&&route!==null)route=null
-  else a.pop()
+  else {a.pop();motives.length=a.length}
   play()
 }
 function add(t,s){let x=document.createElement(t);x.textContent=s;el('section').append(x);return x}
@@ -674,11 +674,12 @@ if(typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)
 el('#chart').innerHTML=chart
 for(let i=0;i<4;i++){let b=el('#pin'+i);b.disabled=locked(i);b.onclick=()=>enter(i);b.textContent=titles[i]}
 }
-function home(){if(a.length===5)transition('Архипелаг');route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Мама оставила тебе карту с четырьмя вырезанными окнами. В каждом порту хранится её фрагмент.')
+function home(){motives=[];if(a.length===5)transition('Архипелаг');route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Мама оставила тебе карту с четырьмя вырезанными окнами. В каждом порту хранится её фрагмент.')
 el('aside').className='map';atlas.hidden=false;el('#story').style.display='none';makeMap()
 el('nav').innerHTML='<button id="quickSkills">Навыки · '+points()+'</button><span></span>Острова '+(level()+Number(finished(0))+Number(finished(1)))+' / 6'
 el('#quickSkills').onclick=skills
 titles.forEach((s,i)=>{let b=btn('',()=>enter(i));b.disabled=locked(i);b.innerHTML='<strong>'+(visited.has(i)?'✓ ':'0'+(i+1)+'　')+s+'</strong><em>'+['Хочу начать, но всё откладываю','Начал и застрял на полпути',b.disabled?'Откроется после первого путешествия':'Не могу выбрать между двумя путями',b.disabled?'Откроется после двух разных островов':'Боюсь показать свою работу'][i]+'</em>'})
+btn('Карта поведения · 12 архетипов',()=>showCompass(true))
 btn('Карта матери · '+level()+' / 4 фрагмента',chronicle,'storyLink')
 btn('Дерево навыков · '+points()+' очк.',skills)
 btn('Капитан '+crew[captain]+'　✦ '+awards().length+' / 5',hero)
@@ -720,12 +721,79 @@ add('p',p)
 for(let j=0;j<4;j++){let v=(j+i+land)%4;const b=btn(opts[v]+(used.has(sceneKey(i))?"\nИтог — "+consequence(i,v):""),()=>{a.push(v);play()},'choice');b.dataset.change=resourceNote(i,v);if(i===4&&bonus(v))b.className+=' special';b.dataset.i=['1','2','3','4'][j]}
 if(remaining()>0&&!used.has(sceneKey(i)))btn('Подзорная труба · показать исходы ('+remaining()+' из '+charges()+')',()=>{used.add(sceneKey(i));play()},'back')
 btn(i?'← Изменить ход':'← К делу',i?undo:start,'back')}
+// Motives are self-reported. Only aggregate counts survive a reload.
+const compassRoles=[
+ ['Маг','Изменить ситуацию одним точным ходом','Замечаешь, как изменить саму задачу.','В поиске прорыва легко пропустить простой шаг.','Попробуй самый обычный способ в течение минуты.'],
+ ['Творец','Сделать что-то по-своему','Даёшь идее форму из того, что под рукой.','Доработка может отодвигать первый показ.','Покажи кому-нибудь черновик с одной недоделкой.'],
+ ['Бунтарь','Отказаться от навязанного правила','Ставишь под вопрос привычные ограничения.','Спор с правилом может стать самоцелью.','Назови одно правило, которое стоит сохранить.'],
+ ['Правитель','Держать ход дела под контролем','Превращаешь неопределённость в понятный порядок.','Когда всё решаешь сам, другим трудно включиться.','Оставь одно решение за напарником.'],
+ ['Герой','Справиться с трудностью','Продолжаешь действовать, когда становится трудно.','Можно принять усталость за повод стараться ещё сильнее.','Заранее выбери момент для остановки.'],
+ ['Опекун','Позаботиться о ком-то','Замечаешь, кому нужна поддержка.','Можно взять на себя чужую задачу без просьбы.','Спроси, какая помощь действительно нужна.'],
+ ['Мудрец','Понять, как всё устроено','Проверяешь догадки наблюдением.','Уточнения могут затянуться, когда данных уже хватает.','Назови один факт, после которого начнёшь действовать.'],
+ ['Простодушный','Довериться простому решению','Видишь возможность начать без лишних условий.','Надежда на удачу может заслонить риск.','Придумай запасной ход на случай задержки.'],
+ ['Славный малый','Быть частью команды','Находишь общий язык и опору в других.','Ради согласия легко промолчать о сомнении.','Выскажи своё мнение до общего обсуждения.'],
+ ['Искатель','Открыть новый путь','Замечаешь возможности за пределами привычного маршрута.','Новый маршрут может увлечь сильнее самой цели.','Доведи один вариант до первой проверки.'],
+ ['Любовник','Почувствовать близость или красоту','Видишь, что делает опыт лично значимым.','Желание понравиться может заглушить собственный вкус.','Выбери деталь, которую сохранишь без чужого одобрения.'],
+ ['Шут','Вернуть лёгкость и игру','Снимаешь напряжение неожиданным взглядом.','Шутка может оборвать важный разговор.','Скажи прямо, что для тебя сейчас важно.']
+]
+let motives=[], bearings=compassRoles.map(()=>0)
+try{
+ const data=JSON.parse(localStorage.getItem('porog-motives-v1'))
+ if(Array.isArray(data)&&data.length===12&&data.every(x=>Number.isSafeInteger(x)&&x>=0))bearings=data
+}catch{}
+function rankRoles(counts){
+ return counts.map((n,id)=>({id,n})).sort((x,y)=>y.n-x.n||x.id-y.id)
+}
+function tallyRoles(){return compassRoles.map((_,id)=>motives.filter(x=>x===id).length)}
+function roleLine(id){
+ const [name,,gift,risk,task]=compassRoles[id]
+ return name+' · '+gift+'\nТень · '+risk+'\nПопробуй · '+task
+}
+function rememberRoles(){
+ if(!motives.some(Number.isInteger))return ''
+ const counts=tallyRoles()
+ bearings=bearings.map((n,i)=>n+counts[i])
+ try{localStorage.setItem('porog-motives-v1',JSON.stringify(bearings))}catch{}
+ return '\n\nКарта поведения\n'+motives.map((id,i)=>Number.isInteger(id)?scenes()[i][0]+' — '+compassRoles[id][1]:'').filter(Boolean).join('\n')+'\n'+rankRoles(counts).filter(x=>x.n).map(x=>x.n+' × '+roleLine(x.id)).join('\n')
+}
+function reflectMove(i){
+ if(i===5)return showCompass(false)
+ page('Мотив · '+(i+1)+' / 5 · '+scenes()[i][0],'Что было важнее всего?')
+ add('blockquote','«'+scenes()[i][2+a[i]]+'»')
+ btn('Пропустить этот ход →',()=>{motives[i]=null;reflectMove(i+1)},'back')
+ compassRoles.forEach((r,id)=>btn((motives[i]===id?'✓ ':'')+r[1],()=>{motives[i]=id;reflectMove(i+1)}))
+ btn(i?'← Предыдущий ход':'← К решениям',i?()=>reflectMove(i-1):reveal,'back')
+}
+function showCompass(history){
+ const counts=history?bearings:tallyRoles(),total=counts.reduce((x,y)=>x+y,0)
+ const rows=rankRoles(counts),back=history?home:reveal
+ page(history?'Завершённые путешествия':'Отражение · эта партия','Карта поведения',total?'Отмечено мотивов · '+total+'. Один ответ даёт один голос. Тень — возможная ловушка для размышления.':'После пяти ходов выбери «Разобрать мотивы». Здесь соберутся твои ответы за завершённые путешествия.')
+ btn(history?'← На карту островов':'Выбрать подход к делу →',back,'go')
+ if(!history)btn('Изменить ответы',()=>reflectMove(0),'back')
+ if(total)add('blockquote',rows.filter(x=>x.n===rows[0].n).map(x=>compassRoles[x.id][0]).join(' · ')+'\nЧаще всего в твоих ответах. Это наблюдение по игре, а не диагноз.')
+ for(const {id,n} of rows){
+  if(!history&&!n)continue
+  const [name,motive]=compassRoles[id]
+  const bar=btn(name+'　'+n+'　›',()=>{
+    page('Архетип · '+n+' из '+total,name,motive)
+    add('blockquote',compassRoles[id][2])
+    add('p','Тень · '+compassRoles[id][3])
+    add('p','Попробуй · '+compassRoles[id][4])
+    if(!history)motives.forEach((v,i)=>{if(v===id)add('blockquote',scenes()[i][0]+' · «'+scenes()[i][2+a[i]]+'»')})
+    btn('← Карта поведения',()=>showCompass(history))
+    if(!history)btn(draft[Math.floor(id/3)]?'Заменить черновик этим заданием':'Взять задание на 5 минут',()=>{mode=Math.floor(id/3);draft[mode]=compassRoles[id][4];card()},'go')
+  })
+  bar.style.backgroundImage='linear-gradient(to right,#dcad5838 '+(total?100*n/total:0)+'%,transparent 0)'
+ }
+ add('em','Нажми на архетип, чтобы увидеть его силу, тень и задание.')
+ btn(history?'← На карту островов':'← К решениям',back,'back')
+}
 function reveal(){let c=names.map((_,j)=>a.filter(v=>v===j).length),top=names.map((_,j)=>j).filter(j=>c[j]===Math.max(...c))
 page('Отражение · пять решений',top.map(j=>names[j]).join(' и '))
 add('blockquote',result(4));add('em',summary())
 top.forEach(j=>add('p',names[j]+' · '+c[j]+' из 5 раз ты выбираешь '+ways[j]+'.\n«'+scenes()[a.indexOf(j)][2+j]+'»'))
 add('p','Это итог одной партии. Какой подход попробуешь в своём деле?')
-names.forEach((s,j)=>btn(s+' · '+ways[j],()=>{mode=j;card()}));btn('← Изменить ход',undo,'back')}
+names.forEach((s,j)=>btn(s+' · '+ways[j],()=>{mode=j;card()}));btn(motives.some(Number.isInteger)?'Открыть карту поведения':'Разобрать мотивы · 5 ходов',()=>motives.some(Number.isInteger)?showCompass(false):reflectMove(0),'go');btn('← Изменить ход',undo,'back')}
 function card(tiny=false){page('Карта «'+cards[mode]+'» · '+names[mode],questions[mode],goal)
 let example=land===3?(tiny?['Запиши одну реплику.','Выбери один кадр.','Запиши вопрос зрителю.','Посмотри на первую строку глазами друга.']:echoTasks)[mode]:land===2?(tiny?['Назови третий вариант.','Выбери один критерий.','Запиши главный вопрос.','Представь один день после выбора.']:['Придумай пробный шаг, который объединяет оба пути.','Сравни оба варианта по одному важному для тебя критерию.','Выбери спорное предположение и найди один факт, который его проверит.','Представь, что выбор уже сделан. Опиши первый час на каждом пути.'])[mode]:tiny?['Надиктуй одну фразу.','Напиши только заголовок.','Проверь один факт.','Сделай один набросок от руки.'][mode]:land?['Замени недостающую деталь временной и посмотри на целое.','Назови один обязательный штрих и сделай только его.','Проверь уже готовую часть на одном примере.','Попробуй пройти свой проект глазами новичка.'][mode]:tasks[mode]
 add('blockquote',example)
@@ -744,7 +812,7 @@ function finish(){page('Возвращение','Что произошло?','Д
 let x=field('Я заметил…'),y=field('В следующий раз я…')
 btn(land===3?'Открыть занавес':land===2?'Зажечь звезду':land?'Зажечь огни мастерской':'Зажечь маяк',()=>{
 let note=[goal,names[mode]+' · '+step,x.value&&'Наблюдение — '+x.value,y.value&&'Следующий шаг — '+y.value].filter(Boolean).join('\n\n')
-log.push([titles[land],guides[land][0]+' · '+weather[chance][0]+' · '+gear[a[0]]+' · '+(route==='side'?actions[a[0]][0]:'Остаться на курсе'),...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),summary(),note].join('\n\n'))
+log.push([titles[land],guides[land][0]+' · '+weather[chance][0]+' · '+gear[a[0]]+' · '+(route==='side'?actions[a[0]][0]:'Остаться на курсе'),...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),summary(),note+rememberRoles()].join('\n\n'))
 const previous=awards(),oldLevel=level();let unlocked=!visited.size,newCard=!deck.has(mode);record();page('Дневник · '+titles[land],land===3?'Первый показ состоялся':land===2?'Звезда зажглась':land?'В окнах горит свет':'Маяк зажжён',note,true)
 add('blockquote',guides[land][0]+' · «'+(route==='side'?['Завтра проверю крепление третьего колокола. Спасибо за разведку.','Теперь в твоей лодке есть частичка моей.','Нарисуешь мне новый рукав на карте?','Грот всё ещё повторяет твои слова.']:['Твой огонь видно с самой отмели.','Завтра с утра можем выйти вместе.','Теперь ты тоже знаешь дорогу к почте.','А я ведь тоже волнуюсь перед каждым выходом.'])[land]+'»')
 controls([route+land],'Слушать · '+guides[land][0])
