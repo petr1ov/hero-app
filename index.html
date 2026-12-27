@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Порог · Архипелаг</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Порог · Архипелаг 0.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#081923;color:#fff2da;font:17px/1.48 system-ui}main{display:grid;grid-template-columns:52% 48%;min-height:100vh;min-height:100svh}aside{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;background:#18384a}svg{width:100%;height:100%;display:block}header,nav{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}header{top:5%;font:24px Georgia;letter-spacing:6px}nav{bottom:5%;gap:16px}nav span{flex:1;height:1px;background:#ffe2ae66}article{width:min(100%,620px);margin:auto;padding:40px 9%}small,nav,header b{font:600 11px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#f5cb91}h1{font:normal clamp(36px,4vw,60px)/1.04 Georgia;margin:17px 0}p,footer{color:#b7cdd3;white-space:pre-line}section{overflow-wrap:anywhere}button,input,textarea{font:inherit;text-align:left;width:100%;border:1px solid #33505d;color:inherit;background:#102936;padding:14px 17px;margin:5px 0;border-radius:12px}button{cursor:pointer;transition:.2s}button:hover,button:focus-visible,.selected{border-color:#eac18a;background:#1a3b46}button.go{background:#ffcf91;color:#122934;font-weight:650;text-align:center}button.go:hover{background:#ffe5bd}input,textarea{background:#05141d;resize:vertical}footer,.back{margin-top:14px;color:#90adaf;font-size:14px}.back{background:none;border:0;text-align:center;margin:3px 0;padding:9px}.choice{display:flex;gap:15px;align-items:center}.choice:before{content:attr(data-i);font:20px Georgia;color:#efbf81}strong{display:block;font:24px Georgia;margin-bottom:4px}em{display:block;font:14px/1.5 system-ui;color:#b9d1d6}blockquote{margin:14px 0;padding:4px 16px;border-left:2px solid #eaba79;font:italic 19px/1.4 Georgia;color:#ffdfb1;white-space:pre-line}output{display:block;text-align:center;font:56px Georgia;color:#ffd299;font-variant-numeric:tabular-nums}#boat{transition:transform 1.2s ease}#ship{animation:bob 4s ease-in-out infinite}#beam{transition:opacity 1.8s}.spark{animation:shine 3s ease-in-out infinite alternate}#sea{animation:drift 6s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(7px)}}@keyframes shine{to{opacity:.25}}@keyframes bob{50%{transform:translateY(-4px) rotate(3deg)}}
 @media(max-width:850px){main{display:block}aside{height:34vh;height:clamp(195px,34svh,360px);position:relative}article{padding:24px 20px}header{font-size:17px}nav,header b{font-size:10px}body{font-size:16px}h1{margin:9px 0}button{padding:12px}p{margin:10px 0}}
@@ -18,6 +18,10 @@ button:disabled{opacity:.55;cursor:default}
 .grid svg{width:60px;height:60px;margin:0 auto 12px}
 body{font-family:system-ui,Arial,sans-serif}
 @media(max-width:850px){aside.map{height:clamp(335px,94vw,440px)}#plate{width:min(100%,450px)}.pin{font-size:14px;padding:5px 8px}aside.map nav{bottom:2%}header{top:3%}}
+.bag{color:#99d9c8;font-size:14px;margin:12px 0}
+.guide{display:flex;align-items:center;gap:14px}
+.guide svg{width:72px;height:72px}
+.guide svg{margin-right:12px}.guide strong{color:#ffdc99}
 </style>
 <main><aside>
 <svg id="story" viewBox="0 0 760 940" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Парусник на пути к острову">
@@ -78,8 +82,87 @@ const effects=[
 ['Лодку теперь легко вытянуть на берег.','Все три пункта закрыты.','С полным грузом дно осталось сухим.','Рыбак вернулся с улыбкой и попросил ещё круг.']]
 const titles=['Остров маяка','Остров мастеров'],cards=['Парус','Якорь','Линза','Компас'],questions=['Что можно использовать иначе?','Где провести черту и сказать «достаточно»?','Какое сомнение можно проверить за один шаг?','Каким ещё путём можно прийти к цели?']
 let land=0,a=[],goal='',step='',mode=0,log=[],timer,draft=[],left,end
-const scenes=()=>[q,repair,strait][land]
-const result=i=>effects[land*5+i][a[i]]
+// The detour replaces the third scene. It never adds an archetype vote.
+const detours=[
+  {
+    scene:['Колокольная отмель','Из воды торчат три колокола. Под каждым скрыт камень. Один колокол молчит, а за ним виднеется выход из бухты.',
+      'Поймаю эхо в пустое ведро, чтобы найти источник звука',
+      'Пройду между вехами по очереди, от белой к красной',
+      'Проверю шестом глубину у молчащего колокола',
+      'Спущусь на отмель и проведу лодку вдоль края'],
+    endings:['Ведро отозвалось у дальнего камня. Ты обогнул его.','Белая веха осталась за кормой, красная вывела к маяку.','Под тихим колоколом песок. Лодка прошла рядом.','Вода здесь по колено. За отмелью снова можно идти под парусом.']
+  },
+  {
+    scene:['Плавучий док','Старый док качается на волнах. На палубе лежит последняя доска для твоей лодки. Как перенести её через зазор?',
+      'Свяжу два весла в направляющие и спущу по ним доску',
+      'Пришвартуюсь и перенесу доску в паузе между волнами',
+      'Посчитаю, через сколько качков палубы сравняются',
+      'Поищу низкий спуск с другой стороны дока'],
+    endings:['Доска соскользнула прямо на своё место.','Узел выдержал. Доска уже на борту.','На четвёртом качке доска легко переехала через зазор.','За кормой нашёлся трап. Осталось закрепить доску.']
+  },
+  {
+    scene:['Сад течений','Письмо под курткой сухое. Впереди вода расходится тремя рукавами, а на карте только два. Как найти путь к арке?',
+      'Пущу в каждый рукав по бумажному кораблику',
+      'Выберу рукав, из которого ещё можно вернуться',
+      'Сравню изгибы русла со старой картой',
+      'Пройду по берегу до места, где русла сходятся'],
+    endings:['Все три кораблика встретились у арки.','В обратной струе лодку вынесло прямо к арке.','Третий рукав оказался затопленной тропой. За ней уже видна арка.','С тропы видно, как три потока сливаются у арки.']
+  }
+]
+const guides=[
+ ['Ива','смотрительница маяка','Я каждый вечер слушаю колокола. Сегодня один умолк. Поможешь узнать почему?'],
+ ['Лев','корабельный мастер','Я оставил на плавучем доке доску от первой лодки. Кажется, она подойдёт и твоей.'],
+ ['Мира','речная почтальонка','Я доставляла письма через сад течений. После паводка там появилось новое русло.']
+]
+const gear=['Сигнальное зеркало','Моток троса','Карманная подзорная труба','Лоцманская карта']
+const actions=[
+ ['Подать знак зеркалом','В ответ блеснул фонарь. Теперь видно, где вход.'],
+ ['Подтянуть лодку за трос','Трос натянулся на кольце буя. Лодка прошла за волнорез.'],
+ ['Осмотреть скалы в трубу','В трубе отчётливо видны две белые метки. Проход между ними.'],
+ ['Свериться с картой','Под сгибом карты нашёлся пунктир старого фарватера.']
+]
+const weather=[
+ ['Туман у буя','Туман укрыл берег. Из белой пелены выплывает шлюпка.'],
+ ['После отлива','Вода отступила, обнажив затопленную пристань. Кто-то машет тебе с настила.'],
+ ['Крылья над водой','Стая крачек кружит над чужой лодкой. Когда ты подплываешь, птицы взмывают разом.']
+]
+let route=null, chance=0
+function scenes(){
+  const base=[q,repair,strait][land]
+  return route==='side'?base.map((s,i)=>i===2?detours[land].scene:s):base
+}
+function result(i){
+  if(route==='side'&&i===2)return detours[land].endings[a[i]]
+  return effects[land*5+i][a[i]]
+}
+function inventory(){
+  const bag=add('div','')
+  bag.className='bag'
+  bag.textContent='✦  '+gear[a[0]]+(route==='side'?'  ·  пригодилось в пути':'  ·  в рюкзаке')
+}
+function meeting(){
+  const [name,role,line]=guides[land]
+  page('Встреча · '+titles[land],weather[chance][0])
+  add('blockquote',result(1))
+  add('p',weather[chance][1])
+  let portrait=add('div','')
+  portrait.className='guide'
+  portrait.innerHTML='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="'+['#ffbf81','#88c9bb','#de9675'][land]+'"/><path fill="#102c3b" d="'+[
+    'M10 65Q14 53 24 52Q14 18 39 15Q62 14 60 41L65 56L52 52L69 66Q40 92 10 65',
+    'M8 62L27 50Q18 38 22 25Q40 5 58 26L60 42L53 54L71 63Q43 93 8 62',
+    'M10 64L26 51Q18 40 23 32L9 29L22 24Q36 3 55 21L72 27L57 31Q59 42 51 50L70 65Q40 92 10 64'
+  ][land]+'"/><path fill="#ffc996" d="M29 30Q39 34 48 26L54 40L50 42L49 48L42 49L40 55L30 48Z"/><circle cx="46" cy="36" r="1.5" fill="#122636"/></svg><div><strong>'+name+'</strong><em>'+role+'</em></div>'
+  add('p','«'+line+'»')
+  inventory()
+  btn(actions[a[0]][0]+' → '+detours[land].scene[0],()=>{route='side';play()},'go')
+  btn('Остаться на курсе → '+scenes()[2][0],()=>{route='direct';play()})
+  btn('← Изменить второй ход',undo,'back')
+}
+function undo(){
+  if(a.length===2&&route!==null)route=null
+  else a.pop()
+  play()
+}
 function add(t,s){let x=document.createElement(t);x.textContent=s;el('section').append(x);return x}
 function btn(s,f,c=''){let b=add('button',s);b.onclick=f;b.className=c;return b}
 function field(s,v=''){let x=add('textarea','');x.rows=2;x.placeholder=s;x.value=v;x.maxLength=300;x.setAttribute('aria-label',s);return x}
@@ -88,7 +171,9 @@ atlas.hidden=true;el('aside').className='';el('#story').style.display='';el('#fo
 el('#tower').style.display=land?'none':'';el('#alt').style.display=land===1?'':'none'
 el('#beam').setAttribute('transform',land===2?'translate(-22 60)':land?'translate(20 75)':'')
 el('#beam path').style.display=land?'none':'';el('#beam').style.opacity=done?1:.08+a.length*.04
-let path=el('#route'),pt=path.getPointAtLength(path.getTotalLength()*(done?1:a.length*.18))
+let path=el('#route')
+path.setAttribute('d',route==='side'?'M115 682C245 704 382 630 327 592S305 506 377 523Q435 540 511 562':'M115 682C245 704 382 630 327 592S418 554 511 562')
+let pt=path.getPointAtLength(path.getTotalLength()*(done?1:a.length*.18))
 el('#boat').style.transform='translate('+pt.x+'px,'+pt.y+'px)'
 el('nav').innerHTML='0'+(land+1)+' · '+titles[land]+'<span></span>'+a.length+' / 5'
 el('#event').innerHTML=!land&&a.length===3?'<circle class="spark" cx="187" cy="483" r="52" fill="url(#halo)"/><circle cx="187" cy="483" r="5" fill="#ffffbf"/>':!land&&a.length===4?'<path d="M383 519Q437 584 551 532" fill="none" stroke="#132431" stroke-width="8" stroke-dasharray="9 3"/>':''
@@ -125,7 +210,7 @@ chart+='<circle cy="-12" r="31" fill="#0b2331" stroke="#ffda91" stroke-width="3"
 el('#chart').innerHTML=chart
 for(let i=0;i<3;i++){let b=el('#pin'+i);b.disabled=i===2&&!visited.size;b.onclick=()=>enter(i);b.textContent=titles[i]}
 }
-function home(){a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Пять решений в море и один шаг в реальной жизни.')
+function home(){route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Пять решений в море и один шаг в реальной жизни.')
 el('aside').className='map';atlas.hidden=false;el('#story').style.display='none';makeMap()
 el('nav').innerHTML='Карта<span></span>Пройдено '+visited.size+' / 3'
 titles.forEach((s,i)=>{let b=btn('',()=>enter(i));b.disabled=i===2&&!visited.size;b.innerHTML='<strong>'+(visited.has(i)?'✓ ':'0'+(i+1)+'　')+s+'</strong><em>'+['Хочу начать, но всё откладываю','Начал и застрял на полпути',b.disabled?'Откроется после первого путешествия':'Не могу выбрать между двумя путями'][i]+'</em>'})
@@ -150,11 +235,13 @@ let on=ctx.state==='running';ocean.textContent=on?'Море · вкл':'Море
 }catch(e){ocean.textContent='Звук недоступен'}}
 function start(){page('Зов · '+titles[land],land===2?'Между чем выбираешь?':land?'Что осталось доделать?':'Что давно хочется начать?','Запиши одно дело или просто держи его в уме.')
 let x=field(land===2?'Например, показать демо или ещё доработать':land?'Например, закончить первый уровень':'Например, показать идею игры',goal)
-btn('Отчалить →',()=>{goal=x.value.trim();play()},'go');btn('← К островам',home,'back')}
-function undo(){a.pop();play()}
-function play(){let i=a.length;if(i===5)return reveal()
+btn('Отчалить →',()=>{goal=x.value.trim();chance=Math.floor(Math.random()*weather.length);route=null;play()},'go');btn('← К островам',home,'back')}
+
+function play(){let i=a.length;if(i===2&&route===null)return meeting();if(i===5)return reveal()
 let [t,p,...opts]=scenes()[i];page((i<2?'Зов':'Порог')+' · '+(i+1)+' / 5',t)
-if(i)add('blockquote',result(i-1));add('p',p)
+if(i===1){add('em','Перед отплытием ты берёшь с собой одну вещь.');inventory()}
+if(i)add('blockquote',i===2?(route==='side'?actions[a[0]][1]:'Вы прощаетесь. Лодка возвращается на прежний курс.'):result(i-1))
+add('p',p)
 for(let j=0;j<4;j++){let v=(j+i+land)%4;btn(opts[v],()=>{a.push(v);play()},'choice').dataset.i=['Ⅰ','Ⅱ','Ⅲ','Ⅳ'][j]}
 btn(i?'← Изменить ход':'← К делу',i?undo:start,'back')}
 function reveal(){let c=names.map((_,j)=>a.filter(v=>v===j).length),top=names.map((_,j)=>j).filter(j=>c[j]===Math.max(...c))
@@ -181,8 +268,9 @@ function finish(){page('Возвращение','Что произошло?','Д
 let x=field('Я заметил…'),y=field('В следующий раз я…')
 btn(land===2?'Зажечь звезду':land?'Зажечь огни мастерской':'Зажечь маяк',()=>{
 let note=[goal,names[mode]+' · '+step,x.value&&'Наблюдение — '+x.value,y.value&&'Следующий шаг — '+y.value].filter(Boolean).join('\n\n')
-log.push([titles[land],...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),note].join('\n\n'))
+log.push([titles[land],guides[land][0]+' · '+weather[chance][0]+' · '+gear[a[0]]+' · '+(route==='side'?actions[a[0]][0]:'Остаться на курсе'),...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),note].join('\n\n'))
 let unlocked=!visited.size,newCard=!deck.has(mode);record();page('Дневник · '+titles[land],land===2?'Звезда зажглась':land?'В окнах горит свет':'Маяк зажжён',note,true)
+add('blockquote',guides[land][0]+' · «'+(route==='side'?['Завтра проверю крепление третьего колокола. Спасибо за разведку.','Теперь в твоей лодке есть частичка моей.','Нарисуешь мне новый рукав на карте?']:['Твой огонь видно с самой отмели.','Завтра с утра можем выйти вместе.','Теперь ты тоже знаешь дорогу к почте.'])[land]+'»')
 if(unlocked)add('blockquote','На карте появился Остров развилки.');if(newCard)add('p','В коллекции новая карта «'+cards[mode]+'».');btn('Скачать дневник',save,'go');btn('Карта островов',home)},'go')}
 function save(){let b=document.createElement('a');b.href=URL.createObjectURL(new Blob(['\ufeffПОРОГ\n\n'+log.join('\n\n✦\n\n')],{type:'text/plain;charset=utf-8'}));b.download='Porog-diary.txt';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)}
 home()
