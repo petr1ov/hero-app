@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Порог · Архипелаг 0.5</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Порог · Архипелаг 0.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#081923;color:#fff2da;font:17px/1.48 system-ui}main{display:grid;grid-template-columns:52% 48%;min-height:100vh;min-height:100svh}aside{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;background:#18384a}svg{width:100%;height:100%;display:block}header,nav{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}header{top:5%;font:24px Georgia;letter-spacing:6px}nav{bottom:5%;gap:16px}nav span{flex:1;height:1px;background:#ffe2ae66}article{width:min(100%,620px);margin:auto;padding:40px 9%}small,nav,header b{font:600 11px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#f5cb91}h1{font:normal clamp(36px,4vw,60px)/1.04 Georgia;margin:17px 0}p,footer{color:#b7cdd3;white-space:pre-line}section{overflow-wrap:anywhere}button,input,textarea{font:inherit;text-align:left;width:100%;border:1px solid #33505d;color:inherit;background:#102936;padding:14px 17px;margin:5px 0;border-radius:12px}button{cursor:pointer;transition:.2s}button:hover,button:focus-visible,.selected{border-color:#eac18a;background:#1a3b46}button.go{background:#ffcf91;color:#122934;font-weight:650;text-align:center}button.go:hover{background:#ffe5bd}input,textarea{background:#05141d;resize:vertical}footer,.back{margin-top:14px;color:#90adaf;font-size:14px}.back{background:none;border:0;text-align:center;margin:3px 0;padding:9px}.choice{display:flex;gap:15px;align-items:center}.choice:before{content:attr(data-i);font:20px Georgia;color:#efbf81}strong{display:block;font:24px Georgia;margin-bottom:4px}em{display:block;font:14px/1.5 system-ui;color:#b9d1d6}blockquote{margin:14px 0;padding:4px 16px;border-left:2px solid #eaba79;font:italic 19px/1.4 Georgia;color:#ffdfb1;white-space:pre-line}output{display:block;text-align:center;font:56px Georgia;color:#ffd299;font-variant-numeric:tabular-nums}#boat{transition:transform 1.2s ease}#ship{animation:bob 4s ease-in-out infinite}#beam{transition:opacity 1.8s}.spark{animation:shine 3s ease-in-out infinite alternate}#sea{animation:drift 6s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(7px)}}@keyframes shine{to{opacity:.25}}@keyframes bob{50%{transform:translateY(-4px) rotate(3deg)}}
 @media(max-width:850px){main{display:block}aside{height:34vh;height:clamp(195px,34svh,360px);position:relative}article{padding:24px 20px}header{font-size:17px}nav,header b{font-size:10px}body{font-size:16px}h1{margin:9px 0}button{padding:12px}p{margin:10px 0}}
@@ -25,30 +25,73 @@ body{font-family:system-ui,Arial,sans-serif}
 .crew{display:flex;margin:14px 0}.crew button{margin:3px;text-align:center;padding:8px}.crew svg{height:auto;max-width:90px;margin:6px auto}.crew [aria-pressed=true]{border-color:#ffca86;background:#27515b}.medal{padding:10px 0;border-bottom:1px solid #284253;color:#94aab3}.earned{color:#ffcf91}.choice{white-space:pre-line}
 #whale{animation:swim 4s ease-in-out infinite alternate;transform-origin:534px 403px}@keyframes swim{from{transform:translate(-5px,7px) rotate(-8deg)}to{transform:translate(5px,-10px) rotate(9deg)}}
 @media(max-width:370px){.pin{font-size:12px;padding:5px}}
+#wide{width:auto;border-radius:22px;font:13px system-ui;margin:0 6px 0 auto;padding:8px 14px;background:#082333d9}.map #wide{display:none}
+aside.wide{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:5;background:linear-gradient(#081c31,#061825)}
+.wide header,.wide nav{text-shadow:0 2px 6px #000}.wide #route{opacity:.23}
+#sailing{position:fixed;left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse at bottom,#20575c,#081824 85%);color:#ffe7c0;opacity:0;pointer-events:none;display:grid;place-items:center;text-align:center;z-index:10}
+#destination{font:clamp(36px,6vw,86px) Georgia;margin:20px auto}#sailing svg{max-width:400px;height:auto;margin:auto}
+#celebrate{transition:opacity 1s}.ember{animation:rise 5s linear infinite}.smoke{animation:smoke 5s infinite}.float{animation:bob 5s ease-in-out infinite;transform-origin:100px 530px}#flock{animation:glide 14s ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(0);opacity:0}25%{opacity:1}to{transform:translate(40px,-260px);opacity:0}}
+@keyframes smoke{from{opacity:0}50%{opacity:.4}to{transform:translate(-45px,-50px);opacity:0}}
+@keyframes glide{to{transform:translate(-145px,-55px)}}
+@media(max-width:400px){#wide,#ocean{padding:7px 9px;font-size:12px}header{letter-spacing:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <main><aside>
 <svg id="story" viewBox="0 0 760 940" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Парусник на пути к острову">
 <defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081b32"/><stop offset=".55" stop-color="#426585"/><stop offset=".88" stop-color="#ed9980"/><stop offset="1" stop-color="#ffdc97"/></linearGradient>
-<linearGradient id="water" x2="0" y2="1"><stop stop-color="#66899a"/><stop offset=".28" stop-color="#206078"/><stop offset="1" stop-color="#061825"/></linearGradient>
+<linearGradient id="sky" gradientUnits="userSpaceOnUse" x2="0" y2="510"><stop id="tone0" stop-color="#081b32"/><stop id="tone1" offset=".55" stop-color="#426585"/><stop id="tone2" offset=".88" stop-color="#ed9980"/><stop id="tone3" offset="1" stop-color="#ffdc97"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop id="tone4" stop-color="#66899a"/><stop id="tone5" offset=".28" stop-color="#206078"/><stop id="tone6" offset="1" stop-color="#061825"/></linearGradient>
 <radialGradient id="halo"><stop stop-color="#fffad5"/><stop offset=".25" stop-color="#ffbd72" stop-opacity=".75"/><stop offset="1" stop-color="#ff936d" stop-opacity="0"/></radialGradient>
 <path id="pine" d="M0 0l-7 21 4-2-8 16 6-2-10 19 13-3V59H2V49L14 52 5 33 11 35 3 19 7 21Z"/>
 </defs>
-<rect width="760" height="510" fill="url(#sky)"/><g id="stars"/><circle cx="238" cy="409" r="205" fill="url(#halo)"/><circle cx="238" cy="409" r="54" fill="#ffebbc"/>
-<g id="hills"/><rect y="500" width="760" height="440" fill="url(#water)"/><g id="sea"/>
-<path fill="#102c3c" d="M390 532L480 487 524 451 600 445 660 415 760 364V550L620 540Z"/><g id="trees"/>
+<rect x="-2000" y="938" width="4760" height="1500" fill="#071c29"/><rect x="-2000" y="-1500" width="4760" height="2010" fill="url(#sky)"/><g id="stars"/><g id="highStars"/><circle cx="238" cy="409" r="205" fill="url(#halo)"/><circle id="sun" cx="238" cy="409" r="54" fill="#ffebbc"/>
+<g id="hills"/><rect x="-2000" y="500" width="4760" height="440" fill="url(#water)"/><g id="sea"/>
+<path fill="#102c3c" d="M390 532L480 487 524 451 600 445 660 415 760 364 900 390 1630 302V550L620 540Z"/><g id="trees"/>
 <g id="tower"><path fill="#ffdfaa" d="M531 452L542 350H566L578 452Z"/><path fill="#a86756" d="M537 389L569 378 572 402 534 413Z"/><path fill="#132838" opacity=".52" d="M555 350H566L578 452H555Z"/><path fill="#102333" d="M530 347H578V355H530ZM535 322L554 305 573 322ZM540 323H568V347H540ZM545 452V433Q553 422 560 433V452Z"/><rect x="544" y="325" width="20" height="19" fill="#ffc47d"/></g>
 <g id="alt" fill="#ffc488"><path d="M493 468V427L520 400 548 427V468ZM550 448V392L575 366 600 392V448Z" fill="#203849"/><path d="M485 428L520 390 557 428H545L520 404 496 428ZM540 393L575 354 609 393H597L575 369 551 393Z"/><path d="M504 433h11v16h-11zm19 0h11v16h-11zm40-31h23v18h-23z"/></g>
 <g id="fork"><path d="M492 468V390L532 358 580 390V455Z" fill="#143045"/><path d="M480 393L532 348 592 393H578L532 361 494 393Z" fill="#eea278"/><path d="M532 373L538 388 555 389 542 400 547 417 532 407 517 417 522 400 509 389 526 388Z" fill="#ffdf91"/></g><g id="stage"><path fill="#112639" d="M480 468V353H592V448Z"/><rect x="496" y="371" width="79" height="65" fill="#ffd39a"/><path id="whale" fill="#183749" d="M506 405Q510 382 549 401L566 393 562 405 568 411 550 408Q516 424 506 405"/><path d="M476 365L533 326 599 365ZM482 365H518L496 410 509 450H482ZM592 365H555L575 410 558 450H592Z" fill="#a73843"/></g><g id="beam" opacity=".12"><path d="M554 334L-40 212V431Z" fill="#ffedac" opacity=".32"/><circle cx="554" cy="334" r="173" fill="url(#halo)"/></g>
-<g id="event"></g>
+<g id="scenery">
+ <g id="cape">
+  <g fill="#132d40"><path d="M-500 546V355L-195 432 -123 354 -72 379 5 481 48 496 66 532Z"/>
+  <path d="M-92 501L-83 298 -62 251 -41 296 -27 503Z"/></g>
+  <g fill="#f3bf85" transform="translate(-60 323)"><circle r="7"/><path d="M0 0L295 101 260 121Z" opacity=".36"/></g>
+  <g class="float" fill="#192d3e"><path d="M108 533L106 513H114L119 533Z"/><path d="M82 530Q109 538 141 526L131 541H97Z"/><rect x="104" y="506" width="12" height="7" fill="#ffb365"/><circle class="spark" cx="110" cy="507" r="20" fill="url(#halo)"/></g>
+ </g>
+ <g id="forge">
+  <g stroke="#172c3c" stroke-width="8" fill="none"><path d="M-210 567H188M151 602V554M70 601V537M-22 619V544M29 551V309L188 376H-67L29 309"/><path stroke-width="3" d="M38 383L112 454M148 375V453M38 378V517"/></g>
+  <path d="M61 450Q112 466 183 444Q162 495 92 481Z" fill="#492e32" stroke="#ebac6c" stroke-width="4"/>
+  <g fill="#ffbd79"><path d="M-20 518H15V555H-20ZM85 523H120V557H85Z"/><path d="M28 310L84 322 28 334Z"/></g>
+  <g class="smoke" fill="#fbe7c4" opacity=".36"><circle cx="578" cy="350" r="10"/><circle cx="564" cy="335" r="14"/><circle cx="548" cy="318" r="17"/></g>
+ </g>
+ <g id="arch">
+  <path fill="#193545" d="M-500 535V391L-115 322 3 348 79 286 169 313 228 412 266 524H184L156 415 111 399 76 427 65 526Z"/>
+  <path fill="#3c595d" d="M-3 355L79 286 169 313 224 405 146 341 95 332Z"/>
+  <path d="M-91 504L-15 394 35 424 22 507Z" fill="#0c2532"/>
+  <path d="M91 521L121 507 155 522Z" fill="#e1ae74"/>
+  <path d="M99 559Q135 534 175 555T247 548M-24 580Q79 552 138 574T248 568" fill="none" stroke="#91dacd" stroke-width="3" class="spark"/>
+ </g>
+ <g id="festival">
+  <path d="M-410 293Q-31 480 263 309T803 320" stroke="#1b2034" stroke-width="3" fill="none"/>
+  <g id="lamps"/>
+  <path d="M-330 610V514H13L53 577 98 600Z" fill="#122338"/>
+  <g class="float"><path d="M26 528L166 528 145 552H55Z" fill="#16293a"/>
+  <path d="M47 529V431H146V529" fill="#ffdda5" stroke="#733c4c" stroke-width="7"/>
+  <path d="M39 426L97 394 155 426ZM43 426H76L53 491 68 526H43ZM150 426H117L135 488 126 526H150Z" fill="#9e4251"/>
+  <path d="M72 489q3-24 39-7l15-6-4 9 5 8-16-5Q88 502 72 489" fill="#36283c"/></g>
+ </g>
+</g>
+<g id="flock" fill="none" stroke="#142c40" stroke-width="3" stroke-linecap="round"><path d="M297 287q15-3 22 8 4-14 20-16M350 254q10 0 15 7 6-10 15-10M385 294q15-5 24 6 5-12 15-13"/></g>
+<g id="celebrate"/><g id="event"></g>
 <path id="route" d="M115 682C245 704 382 630 327 592S418 554 511 562" fill="none" stroke="#ffe0a2" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round"/>
-<g id="boat"><g id="ship"><path d="M-39 -14H40L24 0H-26Z" fill="#0c2532"/><path d="M-38 -14H39M-4 -14V-101" stroke="#efbc7c" stroke-width="3"/><path d="M-8 -95Q-18 -48 -42 -24L-8 -20ZM1 -85L38 -22H1Q14 -46 1 -85" fill="#ffedc5"/><g transform="translate(-30 -16)"><circle cy="-12" r="5" fill="#ffcf96"/><path id="coat" fill="#ffc26b" d="M-8 1Q-7-13 0-8Q7-13 8 1ZM-7-13Q0-25 7-13Z"/></g><path id="flag" fill="#ff8864" d="M-5 -101L-34 -94 -5 -89Z"/><path d="M-44 4H31M-19 10H40" stroke="#fdd592" stroke-width="2"/></g></g>
-<path fill="#071c29" d="M0 657H82V672H70V722H60V672H0ZM0 710L119 820 226 863 373 940H0ZM760 713L675 809 493 940H760Z"/>
+<g id="boat"><g id="ship"><path d="M-39 -14H40L24 0H-26Z" fill="#0c2532"/><path d="M-38 -14H39M-4 -14V-101" stroke="#efbc7c" stroke-width="3"/><path d="M-8 -95Q-18 -48 -42 -24L-8 -20ZM1 -85L38 -22H1Q14 -46 1 -85" fill="#ffedc5"/><g transform="translate(-30 -16)"><circle cy="-12" r="5" fill="#ffcf96"/><path id="coat" fill="#ffc26b" d="M-8 1Q-7-13 0-8Q7-13 8 1ZM-7-13Q0-25 7-13Z"/></g><path id="emblem" d="M-19-49L-15-42 -19-35 -23-42Z" fill="#c37238"/><path id="pennants" d="M-4-86L-23-80 -4-75Z" fill="#96eadc"/><circle id="medallion" cx="-4" cy="-105" r="5" fill="#ffdb72"/><path id="flag" fill="#ff8864" d="M-5 -101L-34 -94 -5 -89Z"/><path d="M-44 4H31M-19 10H40" stroke="#fdd592" stroke-width="2"/></g></g>
+<path fill="#071c29" d="M-2000 657H82V672H70V722H60V672H-2000ZM-2000 746L0 710 119 820 226 863 373 940V2100H-2000ZM2200 780L760 713 675 809 493 940V2100H2200Z"/>
 </svg><div id="atlas" hidden><div id="plate"><svg viewBox="0 0 760 640" aria-hidden="true">
 <defs><pattern id="lines" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 72V0H72" stroke="#90c0b9" opacity=".17" fill="none"/></pattern><radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="f"><rect width="760" height="640" fill="url(#fade)"/></mask></defs>
 <rect width="760" height="640" fill="url(#lines)" mask="url(#f)"/>
 <g transform="translate(375 316) scale(.75)" stroke="#efcc97" fill="none" opacity=".85"><circle r="53"/><circle r="45" stroke-dasharray="2 6"/><path d="M0-68L8-9 64 0 8 9 0 68 -8 9 -64 0 -8-9Z"/><path d="M0-68V0L-8-9ZM64 0H0L8-9ZM0 68V0L8 9ZM-64 0H0L-8 9Z" fill="#efcc97"/><text y="-80" text-anchor="middle" fill="#efcc97" font-size="24">С</text></g>
-<g id="chart"/></svg><button class="pin" id="pin0"></button><button class="pin" id="pin1"></button><button class="pin" id="pin2"></button><button class="pin" id="pin3"></button></div></div><header>ПОРОГ<button id="ocean" aria-pressed="false">Море · выкл</button></header><nav></nav></aside><article><section aria-live="polite"></section><footer>Поля можно пропустить. Записи исчезнут при перезагрузке страницы.</footer></article></main>
+<g id="chart"/></svg><button class="pin" id="pin0"></button><button class="pin" id="pin1"></button><button class="pin" id="pin2"></button><button class="pin" id="pin3"></button></div></div><header>ПОРОГ<button id="wide">Панорама</button><button id="ocean" aria-pressed="false">Море · выкл</button></header><nav></nav></aside><article><section aria-live="polite"></section><footer>Поля можно пропустить. Записи исчезнут при перезагрузке страницы.</footer></article></main>
+<div id="sailing" aria-hidden="true"><div><small>Порог　 /　 Архипелаг</small><div id="destination"></div><svg viewBox="0 0 360 80"><path d="M15 61H345" stroke="#80b4b1" stroke-dasharray="3 7"/><g id="transit" fill="#ffdc99"><path d="M160 53H200L192 61H167ZM178 16V50H157ZM182 22V50H199Z"/></g></svg></div></div>
 <script>
 const q=[
 ['У причала','Лодка на берегу. До сумерек час. С чего начнёшь?','Превращу старый парус в воздушного змея, чтобы поймать ветер','Распределю время на сборы и выход','Узнаю, когда начнётся прилив','Пройду вдоль берега в поисках другой бухты'],
@@ -60,12 +103,18 @@ const names=['Маг','Правитель','Мудрец','Искатель'],wa
 const el=t=>document.querySelector(t)
 let seed=777,r=()=> (seed=seed*16807%2147483647)/2147483647
 function draw(id,n,f){el('#'+id).innerHTML=Array.from({length:n},(_,i)=>f(i)).join('')}
-draw('stars',160,i=>'<circle class="spark" style="animation-delay:-'+r()*4+'s" fill="#fff3cd" cx="'+760*r()+'" cy="'+330*r()+'" r="'+r()*1.5+'"/>')
-draw('hills',3,i=>'<path fill="'+['#986d79','#515775','#28465d'][i]+'" d="M0 505 '+Array.from({length:81},(_,k)=>'L'+10*k+' '+(464+i*16-(1-Math.sin(k/9-i*.7))*43-r()*12)).join(' ')+'V505Z"/>')
-draw('sea',750,i=>{let y=r(),x=r()*800-20;return '<path opacity="'+(.12+r()*.55)+'" stroke="'+(Math.abs(x-223)<r()*74?'#ffcd90':'#81bfcb')+'" stroke-width="'+(1+y*2)+'" d="M'+x+' '+(503+y*y*390)+'h'+(r()*40+4)+'"/>'})
+draw('stars',235,i=>'<circle class="spark" style="animation-delay:-'+r()*4+'s" fill="#fff3cd" cx="'+(i<160?760*r():2300*r()-770)+'" cy="'+330*r()+'" r="'+r()*1.5+'"/>')
+draw('hills',3,i=>'<path fill="'+['#986d79','#515775','#28465d'][i]+'" d="M-1400 505 '+Array.from({length:361},(_,k)=>'L'+(10*k-1400)+' '+(464+i*16-(1-Math.sin(k/9-i*.7))*43-r()*12)).join(' ')+'V505Z"/>')
+draw('sea',1250,i=>{let y=r(),x=i<750?r()*800-20:r()*2300-770;return '<path opacity="'+(.12+r()*.55)+'" stroke="'+(Math.abs(x-223)<r()*74?'#ffcd90':'#81bfcb')+'" stroke-width="'+(1+y*2)+'" d="M'+x+' '+(503+y*y*390)+'h'+(r()*40+4)+'"/>'})
 draw('trees',46,i=>{let x=615+r()*155,s=.25+r()*1.5;return '<use href="#pine" fill="#102c3c" transform="translate('+x+' '+(455-(x-615)*.55-52*s)+') scale('+s+')"/>'})
-function fit(){el('svg').setAttribute('viewBox',innerWidth<=850?'0 220 760 550':'0 0 760 940');el('svg').setAttribute('preserveAspectRatio',innerWidth<=850||innerWidth*.52<innerHeight*.63?'none':'xMidYMid slice')}
-onresize=fit;fit()
+function fit(){
+ let svg=el('#story'),w=innerWidth,h=innerHeight
+ if(!wide){w=innerWidth>850?innerWidth*.52:innerWidth;h=innerWidth>850?h:Math.min(360,Math.max(195,h*.34))}
+ let ratio=w/h, width=Math.max(ratio<.65?680:760,ratio*570),height=width/ratio
+ svg.setAttribute('viewBox',[(760-width)/2,495-height/2,width,height].join(' '))
+ svg.setAttribute('preserveAspectRatio','xMidYMid slice')
+}
+onresize=fit
 const repair=[
 ['Недостроенная лодка','У старого эллинга лежит лодка. Половина обшивки готова, а чертёж размыло дождём.','Сниму выкройку с готового борта','Отмечу минимальную высоту безопасного борта','Найду следы старых креплений','Осмотрю похожие лодки у причала'],
 ['Лишний метр','Парус слишком длинный. Нижний край волочится по палубе.','Сверну край в карман для рейки','Отмерю и подшью излишек','Подниму парус и отмечу, где он провисает','Попробую запасной треугольный парус'],
@@ -171,6 +220,7 @@ function add(t,s){let x=document.createElement(t);x.textContent=s;el('section').
 function btn(s,f,c=''){let b=add('button',s);b.onclick=f;b.className=c;return b}
 function field(s,v=''){let x=add('textarea','');x.rows=2;x.placeholder=s;x.value=v;x.maxLength=300;x.setAttribute('aria-label',s);return x}
 function page(k,t,p='',done=false){
+if(wide)expandScene(false);paint(done)
 el('#stage').style.display=land===3?'':'none';el('#coat').setAttribute('fill',colors[captain]);el('#flag').setAttribute('fill',colors[captain]);atlas.hidden=true;el('aside').className='';el('#story').style.display='';el('#fork').style.display=land===2?'':'none';el('footer').textContent='Личные записи исчезнут при перезагрузке. '+(storageOK?'На устройстве сохраняются только острова, карты и выбор капитана.':'Прогресс доступен только в этой вкладке.');clearInterval(timer);el('section').innerHTML=''
 el('#tower').style.display=land?'none':'';el('#alt').style.display=land===1?'':'none'
 el('#beam').setAttribute('transform',land===3?'translate(-19 70)':land===2?'translate(-22 60)':land?'translate(20 75)':'')
@@ -222,7 +272,7 @@ detours.push({
 })
 const echoTasks=['Замени презентацию голосовой заметкой. Расскажи об идее за полминуты.','Выбери один фрагмент для первого показа и убери всё остальное.','Сформулируй один вопрос, на который хочешь получить отзыв.','Посмотри на черновик глазами первого зрителя. Что он увидит за десять секунд?']
 const crew=['Луч','Волна','Искра'],colors=['#ffc26b','#77dfca','#ff9186']
-let captain=0,peek=-1
+let captain=0
 const sceneKey=i=>i===2?route:i
 const badges=[
  ['Первый огонь','Заверши одно путешествие.',()=>visited.size>=1],
@@ -234,7 +284,7 @@ const badges=[
 const awards=()=>badges.filter(b=>b[2]())
 function locked(i){return visited.size<Math.max(0,i-1)}
 function hero(){
- page('Команда · '+awards().length+' из 5 наград','Капитан '+crew[captain],'Раз за путешествие можно заглянуть в подзорную трубу и увидеть исходы всех четырёх ходов текущей сцены.')
+ page('Команда · '+awards().length+' из 5 наград','Капитан '+crew[captain],tiers[level()]+' · Острова '+level()+' / 4'+'\nПодзорная труба показывает исходы четырёх ходов. Доступно за путешествие — '+charges()+'.')
  let row=add('div','');row.className='crew'
  crew.forEach((name,i)=>{
   let b=btn('',()=>{captain=i;persist();hero()})
@@ -242,6 +292,9 @@ function hero(){
   b.innerHTML='<svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="44" fill="#204853"/><path fill="#0b2333" d="M12 72Q24 52 23 37Q21 13 45 12T67 39L78 72Q45 104 12 72Z"/><path d="M30 33Q31 65 48 59L57 53 60 33Z" fill="'+['#ffa978','#be7356','#ffce9d'][i]+'"/><path fill="'+colors[i]+'" d="'+['M18 29Q44 0 70 27L55 36H24Z','M21 37Q18 7 47 10T68 37Z','M12 36L29 23 36 13H57L65 27 80 36Z'][i]+'M20 78L31 57Q45 70 58 57L71 78Q45 97 20 78Z"/><path d="M39 42h1m13 0h1M45 51q3 2 6 0" stroke="#092132" stroke-width="3" stroke-linecap="round"/></svg>'+name
  })
  btn('← На карту',home,'go')
+ add('small','Путь капитана')
+ tiers.forEach((name,i)=>{const line=add('div','');line.className='medal'+(i<=level()?' earned':'');line.textContent=(i===level()?'◆ ':i+' · ')+name+' — '+['первая труба','ромб на парусе','вторая подсказка','второй вымпел','третья подсказка и золото на мачте'][i]})
+ add('small','Награды')
  badges.forEach(([title,desc,won])=>{let b=add('div','');b.className='medal'+(won()?' earned':'');b.innerHTML='<b>'+(won()?'✦ ':'◇ ')+title+'</b><em>'+desc+'</em>'})
 }
 
@@ -251,7 +304,64 @@ try{let [v,d,c]= JSON.parse(localStorage.getItem(key)||'[[],[]]');if([0,1,2].inc
 function record(){visited.add(land);deck.add(mode);persist()}
 function persist(){try{localStorage.setItem(key,JSON.stringify([[...visited],[...deck],captain]))}catch(e){storageOK=false}}
 const atlas=el('#atlas'),ocean=el('#ocean')
-function enter(i){if(!locked(i)){land=i;start()}}
+const tiers=['Юнга','Матрос','Штурман','Старпом','Капитан архипелага']
+const level=()=>Math.min(4,visited.size)
+const charges=()=>1+Math.floor(level()/2)
+const used=new Set()
+const remaining=()=>charges()-used.size
+let wide=false,flight=null,oldScroll=0
+const panorama=el('#wide')
+function expandScene(value){
+  wide=value
+  el('aside').className=wide?'wide':''
+  el('article').hidden=wide
+  if(wide){oldScroll=globalThis.scrollY||0;scrollTo(0,0)}else scrollTo(0,oldScroll)
+  panorama.textContent=wide?'К игре':'Панорама'
+  panorama.setAttribute('aria-expanded',String(wide))
+  fit()
+}
+panorama.onclick=()=>expandScene(!wide)
+if(document.addEventListener)document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&flight&&flight.playState==='running')el('#sailing').onclick();else if(e.key==='Escape'&&wide){expandScene(false);panorama.focus()}
+})
+function transition(label){
+  const screen=el('#sailing')
+  if(!screen.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  if(flight)flight.cancel();screen.style.pointerEvents='auto'
+  el('#destination').textContent=label
+  flight=screen.animate([{opacity:0},{opacity:1,offset:.18},{opacity:1,offset:.68},{opacity:0}],{duration:1650,easing:'ease-in-out'})
+  const stop=()=>{screen.style.pointerEvents='none'}
+  flight.onfinish=stop
+  screen.onclick=()=>{flight.cancel();stop()}
+  el('#transit').animate([{transform:'translateX(-105px)'},{transform:'translateX(110px)'}],{duration:1650,easing:'ease-out'})
+}
+const palettes=[
+ ['#071c32','#456685','#e89480','#ffe2a6','#7695ad','#225d74','#071b2c'],
+ ['#201b32','#9c5660','#e98651','#ffce7e','#db955b','#744559','#191a30'],
+ ['#041c31','#146574','#6eb5a6','#eaeab9','#6fb4aa','#145265','#061d2c'],
+ ['#0c102c','#393269','#966899','#ffb18e','#876994','#423763','#0b142d']
+]
+function paint(done){
+  const art=['cape','forge','arch','festival']
+  art.forEach((id,i)=>el('#'+id).style.display=i===land?'':'none')
+  palettes[land].forEach((color,i)=>el('#tone'+i).setAttribute('stop-color',color))
+  el('#emblem').style.opacity=level()>=1?1:0
+  el('#pennants').style.opacity=level()>=3?1:0
+  el('#medallion').style.opacity=level()===4?1:0
+  el('#sun').setAttribute('cy',[409,385,338,350][land]+a.length*7)
+  el('#sun').setAttribute('r',land===3?35:52)
+  el('#sun').setAttribute('fill',land===3?'#fbf2ee':'#ffebbc')
+  el('#story').setAttribute('aria-label',titles[land]+' · '+['Маяк на закате','Верфь с подвешенной лодкой','Скальная арка над проливом','Плавучий театр под фонариками'][land])
+  el('#celebrate').style.opacity=done?1:0
+}
+draw('highStars',270,i=>'<circle fill="#f3e5bf" opacity="'+(.25+r()*.65)+'" cx="'+760*r()+'" cy="'+(-r()*750)+'" r="'+(r()*1.8)+'"/>')
+draw('lamps',13,i=>{
+  let t=(i+1)/14,x=(1-t)**2*(-410)+2*(1-t)*t*(-31)+t*t*263,y=(1-t)**2*293+2*(1-t)*t*480+t*t*309
+  return '<g transform="translate('+x+' '+y+')"><path d="M0 0V15" stroke="#19253c"/><circle cy="20" r="36" fill="url(#halo)" class="spark"/><rect x="-7" y="12" width="14" height="18" rx="5" fill="#ffd47a"/></g>'
+})
+draw('celebrate',44,i=>'<circle class="ember" style="animation-delay:-'+r()*5+'s" cx="'+(340+r()*335)+'" cy="'+(430+r()*105)+'" r="'+(r()*2+1)+'" fill="#ffdf94"/>')
+fit()
+function enter(i){if(!locked(i)){land=i;start();transition(titles[i])}}
 const shapes=['M-86 12L-70-12 -43-15 -28-40 2-36 19-60 45-49 57-18 83-6 69 26 39 29 6 47 -30 32 -62 43Z','M-84 0L-57-33 -32-23 -7-46 12-36 50-54 70-18 91 5 61 15 34 44 -12 33 -39 46 -68 32Z','M-72-23L-41-44 -9-35 10-53 53-40 87-9 58 26 25 41 12 11 -16 6 -27 43 -65 29 -85 6Z']
 shapes.push('M-87-8L-49-33 -14-27 4-51 49-41 74-8 54 28 11 43 -23 28 -52 45Z')
 function makeMap(){
@@ -266,7 +376,7 @@ chart+='<circle cy="-12" r="31" fill="#0b2331" stroke="#ffda91" stroke-width="3"
 el('#chart').innerHTML=chart
 for(let i=0;i<4;i++){let b=el('#pin'+i);b.disabled=locked(i);b.onclick=()=>enter(i);b.textContent=titles[i]}
 }
-function home(){route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Пять решений в море и один шаг в реальной жизни.')
+function home(){if(a.length===5)transition('Архипелаг');route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Пять решений в море и один шаг в реальной жизни.')
 el('aside').className='map';atlas.hidden=false;el('#story').style.display='none';makeMap()
 el('nav').innerHTML='Карта<span></span>Пройдено '+visited.size+' / 4'
 titles.forEach((s,i)=>{let b=btn('',()=>enter(i));b.disabled=locked(i);b.innerHTML='<strong>'+(visited.has(i)?'✓ ':'0'+(i+1)+'　')+s+'</strong><em>'+['Хочу начать, но всё откладываю','Начал и застрял на полпути',b.disabled?'Откроется после первого путешествия':'Не могу выбрать между двумя путями',b.disabled?'Откроется после двух разных островов':'Боюсь показать свою работу'][i]+'</em>'})
@@ -292,15 +402,15 @@ let on=ctx.state==='running';ocean.textContent=on?'Море · вкл':'Море
 }catch(e){ocean.textContent='Звук недоступен'}}
 function start(){page('Зов · '+titles[land],land===3?'Что ты пока не решаешься показать?':land===2?'Между чем выбираешь?':land?'Что осталось доделать?':'Что давно хочется начать?','Запиши одно дело или просто держи его в уме.')
 let x=field(land===3?'Например, черновик первого ролика':land===2?'Например, показать демо или ещё доработать':land?'Например, закончить первый уровень':'Например, показать идею игры',goal)
-btn('Отчалить →',()=>{goal=x.value.trim();peek=-1;chance=Math.floor(Math.random()*weather.length);route=null;play()},'go');btn('← К островам',home,'back')}
+btn('Отчалить →',()=>{goal=x.value.trim();used.clear();chance=Math.floor(Math.random()*weather.length);route=null;play()},'go');btn('← К островам',home,'back')}
 
 function play(){let i=a.length;if(i===2&&route===null)return meeting();if(i===5)return reveal()
 let [t,p,...opts]=scenes()[i];page((i<2?'Зов':'Порог')+' · '+(i+1)+' / 5',t)
 if(i===1){add('em','Перед отплытием ты берёшь с собой одну вещь.');inventory()}
 if(i)add('blockquote',i===2?(route==='side'?actions[a[0]][1]:'Вы прощаетесь. Лодка возвращается на прежний курс.'):result(i-1))
 add('p',p)
-for(let j=0;j<4;j++){let v=(j+i+land)%4;btn(opts[v]+(peek===sceneKey(i)?"\nИтог — "+(route==="side"&&i===2?detours[land].endings:effects[land*5+i])[v]:""),()=>{a.push(v);play()},'choice').dataset.i=['1','2','3','4'][j]}
-if(peek===-1)btn('Подзорная труба · показать исходы',()=>{peek=sceneKey(i);play()},'back')
+for(let j=0;j<4;j++){let v=(j+i+land)%4;btn(opts[v]+(used.has(sceneKey(i))?"\nИтог — "+(route==="side"&&i===2?detours[land].endings:effects[land*5+i])[v]:""),()=>{a.push(v);play()},'choice').dataset.i=['1','2','3','4'][j]}
+if(remaining()>0&&!used.has(sceneKey(i)))btn('Подзорная труба · показать исходы ('+remaining()+' из '+charges()+')',()=>{used.add(sceneKey(i));play()},'back')
 btn(i?'← Изменить ход':'← К делу',i?undo:start,'back')}
 function reveal(){let c=names.map((_,j)=>a.filter(v=>v===j).length),top=names.map((_,j)=>j).filter(j=>c[j]===Math.max(...c))
 page('Отражение · пять решений',top.map(j=>names[j]).join(' и '))
@@ -327,8 +437,9 @@ let x=field('Я заметил…'),y=field('В следующий раз я…'
 btn(land===3?'Открыть занавес':land===2?'Зажечь звезду':land?'Зажечь огни мастерской':'Зажечь маяк',()=>{
 let note=[goal,names[mode]+' · '+step,x.value&&'Наблюдение — '+x.value,y.value&&'Следующий шаг — '+y.value].filter(Boolean).join('\n\n')
 log.push([titles[land],guides[land][0]+' · '+weather[chance][0]+' · '+gear[a[0]]+' · '+(route==='side'?actions[a[0]][0]:'Остаться на курсе'),...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),note].join('\n\n'))
-const previous=awards();let unlocked=!visited.size,newCard=!deck.has(mode);record();page('Дневник · '+titles[land],land===3?'Первый показ состоялся':land===2?'Звезда зажглась':land?'В окнах горит свет':'Маяк зажжён',note,true)
+const previous=awards(),oldLevel=level();let unlocked=!visited.size,newCard=!deck.has(mode);record();page('Дневник · '+titles[land],land===3?'Первый показ состоялся':land===2?'Звезда зажглась':land?'В окнах горит свет':'Маяк зажжён',note,true)
 add('blockquote',guides[land][0]+' · «'+(route==='side'?['Завтра проверю крепление третьего колокола. Спасибо за разведку.','Теперь в твоей лодке есть частичка моей.','Нарисуешь мне новый рукав на карте?','Грот всё ещё повторяет твои слова.']:['Твой огонь видно с самой отмели.','Завтра с утра можем выйти вместе.','Теперь ты тоже знаешь дорогу к почте.','А я ведь тоже волнуюсь перед каждым выходом.'])[land]+'»')
+if(level()>oldLevel)add('blockquote','Новое звание · '+tiers[level()]+(level()%2===0?'\nПодзорная труба теперь доступна '+charges()+' раза за путешествие.':''))
 for(const badge of awards())if(!previous.includes(badge))add('p','✦ Новая награда · '+badge[0])
 if(visited.size===2&&!previous.includes(badges[1]))add('blockquote','На карте открылся Остров эха.')
 if(unlocked)add('blockquote','На карте появился Остров развилки.');if(newCard)add('p','В коллекции новая карта «'+cards[mode]+'».');btn('Скачать дневник',save,'go');btn('Карта островов',home)},'go')}
