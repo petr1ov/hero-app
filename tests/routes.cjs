@@ -102,6 +102,34 @@ test('Voice playback, mute, replay and scene change',()=>{
    el('section').items.find(x=>x.className==='lineControls').items[0].onclick()
    assert(playing.active&&dialogueOn)
    home();assert.equal(playing,null)
-   land=1;a=[2,2];meeting();assert.equal(playing,null)
+   land=1;a=[2,2];meeting();assert.equal(Boolean(playing),Boolean(takes.hello1))
+ `,{document,Audio,localStorage:{getItem(){return null}},innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
+})
+test('Embedded recordings agree with the cast manifest',()=>{
+ const manifest=require('../voices.json')
+ const takes=JSON.parse(html.match(/^const takes=(\{.*\})$/m)[1])
+ assert.deepEqual(Object.keys(takes).sort(),manifest.lines.filter(x=>x.generation_id).map(x=>x.key).sort())
+ for(const encoded of Object.values(takes)){
+  const wav=Buffer.from(encoded,'base64')
+  assert.equal(wav.toString('ascii',0,4),'RIFF')
+  assert.equal(wav.readUInt32LE(4),wav.length-8)
+  assert.equal(wav.toString('ascii',8,12),'WAVE')
+ }
+})
+test('All twelve conversations play captain before mentor and cancel on exit',()=>{
+ class Audio{constructor(src){this.src=src} play(){} pause(){}}
+ vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
+ for(let i=0;i<4;i++)for(let c=0;c<3;c++){
+  land=i;captain=c;a=[1,2]
+  takes['ask'+(5+c)+i]='question'+c
+  takes['reply'+i]='answer'+i
+  meeting()
+  el('section').items.find(x=>x.id==='reply').onclick()
+  assert(playing.src.endsWith('question'+c))
+  const stale=playing.onended
+  stale()
+  assert(playing.src.endsWith('answer'+i))
+  home();stale();assert.equal(playing,null)
+ }
  `,{document,Audio,localStorage:{getItem(){return null}},innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
 })
