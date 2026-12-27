@@ -86,3 +86,22 @@ test('Every route, all five choices, undo, timer, collection and journal',()=>{
   assert.equal(awards().length,5);assert.equal(deck.size,4);assert.equal(visited.size,4);collection();assert.equal(log.length,8219)
   `,{document,localStorage,innerWidth:1280,innerHeight:800,scrollTo(){},setInterval(){},clearInterval(){},assert})
 })
+test('Voice playback, mute, replay and scene change',()=>{
+ class Audio{
+  constructor(src){this.src=src}
+  play(){this.active=true}
+  pause(){this.active=false}
+ }
+ vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
+   land=0;a=[0,1];meeting()
+   const first=playing
+   assert(first.active&&first.src.startsWith('data:audio/wav;base64,'))
+   el('#dialogueTitle').onclick()
+   assert(!first.active&&!dialogueOn)
+   meeting();assert.equal(playing,null)
+   el('section').items.find(x=>x.className==='lineControls').items[0].onclick()
+   assert(playing.active&&dialogueOn)
+   home();assert.equal(playing,null)
+   land=1;a=[2,2];meeting();assert.equal(playing,null)
+ `,{document,Audio,localStorage:{getItem(){return null}},innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
+})
