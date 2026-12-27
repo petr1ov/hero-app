@@ -17,7 +17,13 @@ let saved=''
 const localStorage={getItem(){return saved},setItem(k,data){saved=data}}
 test('Every route, all five choices, undo, timer, collection and journal',()=>{
   vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
-  const click=i=>el('section').items.filter(x=>x.tag==='button').at(i).onclick()
+  const click=i=>el('section').items.filter(x=>x.tag==='button'&&x.id!=='reply').at(i).onclick()
+  assert(!landing.hidden&&el('main').hidden)
+  el('#how').onclick();assert(!el('#guideText').hidden)
+  el('#embark').onclick();assert(landing.hidden&&!el('main').hidden)
+  el('#toTitle').onclick();assert(!landing.hidden)
+  el('#profile').onclick();assert(landing.hidden)
+  home()
   assert(el('#pin2').disabled)
   assert(el('#pin3').disabled)
   assert.equal(charges(),1)
@@ -37,6 +43,13 @@ test('Every route, all five choices, undo, timer, collection and journal',()=>{
       home();assert.equal(el('#pin3').disabled,visited.size<2);click(n);click(0);assert.equal(used.size,0)
       click(j&3);click(j>>2&3)
       assert.equal(route,null)
+      if(!j){
+        assert(!el('#face').hidden)
+        const reply=el('section').items.find(x=>x.id==='reply')
+        reply.onclick()
+        assert(el('section').items.some(x=>x.textContent.includes(replies[n][1])))
+        assert.equal(a.length,2)
+      }
       click(branch);click(-1);assert.equal(route,null)
       click(branch);assert.equal(route,branch?'direct':'side')
       assert.equal(scenes()[2][0],branch?[q,repair,strait,echoIsland][n][2][0]:detours[n].scene[0])
