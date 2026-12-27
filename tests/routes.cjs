@@ -166,3 +166,21 @@ test('Island art, route reversal and every final resource opportunity',()=>{
  assert.equal(frames.length,5)
  for(const [,bytes] of frames)assert.equal(Buffer.from(bytes,'base64').toString('ascii',8,12),'WEBP')
 })
+
+test('All motives, ties, skip, practice, undo, journal and aggregate',()=>{
+ vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
+const click=i=>el('section').items.filter(x=>x.tag==='button').at(i).onclick()
+for(let id=0;id<12;id++){
+ home();land=0;route='direct';a=[0,1,2,3,0];reveal();click(-2)
+ click(id+1);click(0);click((id+1)%12+1);click(0);click(0)
+ assert.equal(tallyRoles()[id],1)
+ assert.equal(rankRoles(tallyRoles())[1].n,1)
+ click(2);click(-1);assert.equal(draft[mode],compassRoles[Math.min(id,(id+1)%12)][4])
+ reveal();click(-1);assert.equal(motives.length,4)
+ a.push(2);reveal();click(0);click(0);click(1);click(0)
+ assert(log.at(-1).includes(compassRoles[id][1]))
+}
+assert(bearings.every(x=>x===2))
+home();showCompass(true);click(1);click(0);click(0);assert.equal(motives.length,0)
+ `,{document,localStorage:{getItem(){return null},setItem(){}},innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},setInterval(){},assert})
+})
