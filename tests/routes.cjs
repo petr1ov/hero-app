@@ -133,3 +133,36 @@ test('All twelve conversations play captain before mentor and cancel on exit',()
  }
  `,{document,Audio,localStorage:{getItem(){return null}},innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
 })
+test('Island art, route reversal and every final resource opportunity',()=>{
+ vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
+ for(land=0;land<4;land++){
+   const reached=new Set()
+   for(let j=0;j<256;j++){
+     a=[j&3,(j>>2)&3,(j>>4)&3,(j>>6)&3]
+     for(route of ['direct','side']){
+       const s=supplies()
+       assert(s.every(x=>Number.isInteger(x)&&x>=0))
+       for(let v=1;v<4;v++){
+         assert.equal(!!bonus(v),[false,s[2]>=2,s[0]>=3,s[1]>=3][v])
+         if(bonus(v)){
+           reached.add(v)
+           assert.equal(scenes()[4][v+2],boosts[land][v-1][0])
+           assert.equal(consequence(4,v),boosts[land][v-1][1])
+         }
+       }
+     }
+   }
+   assert.equal(reached.size,3)
+   a=[1,0];route=null
+   const before=supplies().join()
+   route='side';play();assert.equal(el('#picture').dataset.frame,5)
+   undo();assert.equal(supplies().join(),before)
+   route='direct';play();assert.equal(el('#picture').dataset.frame,2)
+   assert.equal(el('#picture').dataset.sheet,land)
+   a.push(2);play();undo();assert.equal(a.length,2)
+ }
+ `,{document,localStorage:{getItem(){return null}},innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
+ const frames=Array.from(html.matchAll(/\.sheet[0-4]\{background-image:url\(data:image\/webp;base64,([A-Za-z0-9+/=]+)\)/g))
+ assert.equal(frames.length,5)
+ for(const [,bytes] of frames)assert.equal(Buffer.from(bytes,'base64').toString('ascii',8,12),'WEBP')
+})
