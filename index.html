@@ -1,0 +1,189 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Порог · Архипелаг</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081923;color:#fff2da;font:17px/1.48 system-ui}main{display:grid;grid-template-columns:52% 48%;min-height:100vh;min-height:100svh}aside{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;background:#18384a}svg{width:100%;height:100%;display:block}header,nav{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}header{top:5%;font:24px Georgia;letter-spacing:6px}nav{bottom:5%;gap:16px}nav span{flex:1;height:1px;background:#ffe2ae66}article{width:min(100%,620px);margin:auto;padding:40px 9%}small,nav,header b{font:600 11px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase;color:#f5cb91}h1{font:normal clamp(36px,4vw,60px)/1.04 Georgia;margin:17px 0}p,footer{color:#b7cdd3;white-space:pre-line}section{overflow-wrap:anywhere}button,input,textarea{font:inherit;text-align:left;width:100%;border:1px solid #33505d;color:inherit;background:#102936;padding:14px 17px;margin:5px 0;border-radius:12px}button{cursor:pointer;transition:.2s}button:hover,button:focus-visible,.selected{border-color:#eac18a;background:#1a3b46}button.go{background:#ffcf91;color:#122934;font-weight:650;text-align:center}button.go:hover{background:#ffe5bd}input,textarea{background:#05141d;resize:vertical}footer,.back{margin-top:14px;color:#90adaf;font-size:14px}.back{background:none;border:0;text-align:center;margin:3px 0;padding:9px}.choice{display:flex;gap:15px;align-items:center}.choice:before{content:attr(data-i);font:20px Georgia;color:#efbf81}strong{display:block;font:24px Georgia;margin-bottom:4px}em{display:block;font:14px/1.5 system-ui;color:#b9d1d6}blockquote{margin:14px 0;padding:4px 16px;border-left:2px solid #eaba79;font:italic 19px/1.4 Georgia;color:#ffdfb1;white-space:pre-line}output{display:block;text-align:center;font:56px Georgia;color:#ffd299;font-variant-numeric:tabular-nums}#boat{transition:transform 1.2s ease}#ship{animation:bob 4s ease-in-out infinite}#beam{transition:opacity 1.8s}.spark{animation:shine 3s ease-in-out infinite alternate}#sea{animation:drift 6s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(7px)}}@keyframes shine{to{opacity:.25}}@keyframes bob{50%{transform:translateY(-4px) rotate(3deg)}}
+@media(max-width:850px){main{display:block}aside{height:34vh;height:clamp(195px,34svh,360px);position:relative}article{padding:24px 20px}header{font-size:17px}nav,header b{font-size:10px}body{font-size:16px}h1{margin:9px 0}button{padding:12px}p{margin:10px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}
+#atlas{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 42% 42%,#175362,#082537 75%);display:flex;align-items:center;justify-content:center}
+#plate{width:min(100%,100vh);aspect-ratio:760/640;position:relative}
+#plate>svg{height:auto}
+.pin{position:absolute;transform:translate(-50%,0);width:auto;white-space:nowrap;margin:0;padding:7px 12px;color:#ffddaa;border-color:#a88e66;background:#0b2433;font:17px Georgia}
+#pin0{left:26%;top:69%}#pin1{left:69%;top:47%}#pin2{left:57%;top:82%}
+button:disabled{opacity:.55;cursor:default}
+#ocean{width:auto;border-radius:22px;font:13px system-ui;margin:0;padding:8px 14px;background:#082333d9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid button{margin:0;text-align:center;background:linear-gradient(145deg,#20535a,#102835);color:#ffdc9b;border-color:#c49c64;padding:18px 4px}
+.grid button:disabled{filter:grayscale(1)}
+.grid svg{width:60px;height:60px;margin:0 auto 12px}
+body{font-family:system-ui,Arial,sans-serif}
+@media(max-width:850px){aside.map{height:clamp(335px,94vw,440px)}#plate{width:min(100%,450px)}.pin{font-size:14px;padding:5px 8px}aside.map nav{bottom:2%}header{top:3%}}
+</style>
+<main><aside>
+<svg id="story" viewBox="0 0 760 940" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Парусник на пути к острову">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081b32"/><stop offset=".55" stop-color="#426585"/><stop offset=".88" stop-color="#ed9980"/><stop offset="1" stop-color="#ffdc97"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#66899a"/><stop offset=".28" stop-color="#206078"/><stop offset="1" stop-color="#061825"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fffad5"/><stop offset=".25" stop-color="#ffbd72" stop-opacity=".75"/><stop offset="1" stop-color="#ff936d" stop-opacity="0"/></radialGradient>
+<path id="pine" d="M0 0l-7 21 4-2-8 16 6-2-10 19 13-3V59H2V49L14 52 5 33 11 35 3 19 7 21Z"/>
+</defs>
+<rect width="760" height="510" fill="url(#sky)"/><g id="stars"/><circle cx="238" cy="409" r="205" fill="url(#halo)"/><circle cx="238" cy="409" r="54" fill="#ffebbc"/>
+<g id="hills"/><rect y="500" width="760" height="440" fill="url(#water)"/><g id="sea"/>
+<path fill="#102c3c" d="M390 532L480 487 524 451 600 445 660 415 760 364V550L620 540Z"/><g id="trees"/>
+<g id="tower"><path fill="#ffdfaa" d="M531 452L542 350H566L578 452Z"/><path fill="#a86756" d="M537 389L569 378 572 402 534 413Z"/><path fill="#132838" opacity=".52" d="M555 350H566L578 452H555Z"/><path fill="#102333" d="M530 347H578V355H530ZM535 322L554 305 573 322ZM540 323H568V347H540ZM545 452V433Q553 422 560 433V452Z"/><rect x="544" y="325" width="20" height="19" fill="#ffc47d"/></g>
+<g id="alt" fill="#ffc488"><path d="M493 468V427L520 400 548 427V468ZM550 448V392L575 366 600 392V448Z" fill="#203849"/><path d="M485 428L520 390 557 428H545L520 404 496 428ZM540 393L575 354 609 393H597L575 369 551 393Z"/><path d="M504 433h11v16h-11zm19 0h11v16h-11zm40-31h23v18h-23z"/></g>
+<g id="fork"><path d="M492 468V390L532 358 580 390V455Z" fill="#143045"/><path d="M480 393L532 348 592 393H578L532 361 494 393Z" fill="#eea278"/><path d="M532 373L538 388 555 389 542 400 547 417 532 407 517 417 522 400 509 389 526 388Z" fill="#ffdf91"/></g><g id="beam" opacity=".12"><path d="M554 334L-40 212V431Z" fill="#ffedac" opacity=".32"/><circle cx="554" cy="334" r="173" fill="url(#halo)"/></g>
+<g id="event"></g>
+<path id="route" d="M115 682C245 704 382 630 327 592S418 554 511 562" fill="none" stroke="#ffe0a2" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round"/>
+<g id="boat"><g id="ship"><path d="M-39 -14H40L24 0H-26Z" fill="#0c2532"/><path d="M-38 -14H39M-4 -14V-101" stroke="#efbc7c" stroke-width="3"/><path d="M-8 -95Q-18 -48 -42 -24L-8 -20ZM1 -85L38 -22H1Q14 -46 1 -85" fill="#ffedc5"/><path fill="#ff8864" d="M-5 -101L-34 -94 -5 -89Z"/><path d="M-44 4H31M-19 10H40" stroke="#fdd592" stroke-width="2"/></g></g>
+<path fill="#071c29" d="M0 657H82V672H70V722H60V672H0ZM0 710L119 820 226 863 373 940H0ZM760 713L675 809 493 940H760Z"/>
+</svg><div id="atlas" hidden><div id="plate"><svg viewBox="0 0 760 640" aria-hidden="true">
+<defs><pattern id="lines" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 72V0H72" stroke="#90c0b9" opacity=".17" fill="none"/></pattern><radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="f"><rect width="760" height="640" fill="url(#fade)"/></mask></defs>
+<rect width="760" height="640" fill="url(#lines)" mask="url(#f)"/>
+<g transform="translate(145 145)" stroke="#efcc97" fill="none" opacity=".85"><circle r="53"/><circle r="45" stroke-dasharray="2 6"/><path d="M0-68L8-9 64 0 8 9 0 68 -8 9 -64 0 -8-9Z"/><path d="M0-68V0L-8-9ZM64 0H0L8-9ZM0 68V0L8 9ZM-64 0H0L-8 9Z" fill="#efcc97"/><text y="-80" text-anchor="middle" fill="#efcc97" font-size="24">С</text></g>
+<g id="chart"/></svg><button class="pin" id="pin0"></button><button class="pin" id="pin1"></button><button class="pin" id="pin2"></button></div></div><header>ПОРОГ<button id="ocean" aria-pressed="false">Море · выкл</button></header><nav></nav></aside><article><section aria-live="polite"></section><footer>Поля можно пропустить. Записи исчезнут при перезагрузке страницы.</footer></article></main>
+<script>
+const q=[
+['У причала','Лодка на берегу. До сумерек час. С чего начнёшь?','Превращу старый парус в воздушного змея, чтобы поймать ветер','Распределю время на сборы и выход','Узнаю, когда начнётся прилив','Пройду вдоль берега в поисках другой бухты'],
+['Тяжёлый груз','Все вещи в лодку не помещаются. Как поступишь?','Сделаю из ящиков плот','Оставлю только три главные вещи','Проверю, какой вес выдержит лодка','Попробую пройти часть пути пешком'],
+['Тихая вода','Ветер стих. Лодку медленно сносит в сторону.','Разверну парус под водой, чтобы поймать течение','Задам ритм гребли и отдыха','Понаблюдаю, куда плывёт щепка','Загляну в узкую протоку между скалами'],
+['Два огня','Впереди два одинаковых огня. Как найти настоящий маяк?','Закрою один огонь ладонью и сменю угол зрения','Буду держаться отмеченного на карте курса','Сверю интервалы вспышек с записями смотрителя','Поднимусь на соседнюю скалу для обзора'],
+['Последняя миля','У самой гавани проход перекрыт цепью.','Использую весло как рычаг','Подам условный сигнал смотрителю','Изучу механизм, удерживающий цепь','Поищу место для высадки за мысом']]
+const names=['Маг','Правитель','Мудрец','Искатель'],ways=['менять условия задачи','задавать порядок','проверять предположения','искать другой маршрут'],tasks=['Измени одно условие. Например, запиши голосом то, что трудно написать.','Выдели пять минут и задай критерий готовности. Например, напиши три строки черновика.','Проверь одно сомнение на практике. Например, открой редактор и проверь, умеешь ли сделать нужную операцию.','Попробуй другой путь. Например, набросай идею на бумаге вместо привычной презентации.']
+const el=t=>document.querySelector(t)
+let seed=777,r=()=> (seed=seed*16807%2147483647)/2147483647
+function draw(id,n,f){el('#'+id).innerHTML=Array.from({length:n},(_,i)=>f(i)).join('')}
+draw('stars',160,i=>'<circle class="spark" style="animation-delay:-'+r()*4+'s" fill="#fff3cd" cx="'+760*r()+'" cy="'+330*r()+'" r="'+r()*1.5+'"/>')
+draw('hills',3,i=>'<path fill="'+['#986d79','#515775','#28465d'][i]+'" d="M0 505 '+Array.from({length:81},(_,k)=>'L'+10*k+' '+(464+i*16-(1-Math.sin(k/9-i*.7))*43-r()*12)).join(' ')+'V505Z"/>')
+draw('sea',750,i=>{let y=r(),x=r()*800-20;return '<path opacity="'+(.12+r()*.55)+'" stroke="'+(Math.abs(x-223)<r()*74?'#ffcd90':'#81bfcb')+'" stroke-width="'+(1+y*2)+'" d="M'+x+' '+(503+y*y*390)+'h'+(r()*40+4)+'"/>'})
+draw('trees',46,i=>{let x=615+r()*155,s=.25+r()*1.5;return '<use href="#pine" fill="#102c3c" transform="translate('+x+' '+(455-(x-615)*.55-52*s)+') scale('+s+')"/>'})
+function fit(){el('svg').setAttribute('viewBox',innerWidth<=850?'0 220 760 550':'0 0 760 940');el('svg').setAttribute('preserveAspectRatio',innerWidth<=850||innerWidth*.52<innerHeight*.63?'none':'xMidYMid slice')}
+onresize=fit;fit()
+const repair=[
+['Недостроенная лодка','У старого эллинга лежит лодка. Половина обшивки готова, а чертёж размыло дождём.','Сниму выкройку с готового борта','Отмечу минимальную высоту безопасного борта','Найду следы старых креплений','Осмотрю похожие лодки у причала'],
+['Лишний метр','Парус слишком длинный. Нижний край волочится по палубе.','Сверну край в карман для рейки','Отмерю и подшью излишек','Подниму парус и отмечу, где он провисает','Попробую запасной треугольный парус'],
+['Течь','Между досками проступила вода. До мастерской ещё далеко.','Превращу кусок паруса в заплату','Остановлюсь для ремонта на первой отмели','Насухо вытру швы и найду первую каплю','Поищу на берегу смолу для заделки'],
+['Чужой след','В тумане виден след большой шхуны. Глубокий фарватер уводит от мастерской.','Подниму фонарь на мачте, чтобы меня заметили','Выдержу курс по компасу','Сверю глубину с картой мелей','Пройду вдоль камышей'],
+['У ворот','Мастерская закрыта. На двери записка «Спусти лодку на воду, когда закончишь». Что осталось?','Сделаю из обрезков удобную ручку','Сверю работу с коротким списком и поставлю точку','Проверю корпус под нагрузкой','Дам соседнему рыбаку пройти пробный круг']]
+const effects=[
+['Змей натянул трос. Лодка скользнула с песка.','Последний узел затянут как раз к отплытию.','Прилив сам снял лодку с мели.','За изгибом берега нашёлся пологий спуск.'],
+['Плот покачивается за кормой.','На дне остались вода, канат и фонарь.','Ватерлиния видна над водой. Можно идти.','У дальнего причала удалось забрать вещи второй ходкой.'],
+['Течение вытянуло лодку из штиля.','Десять гребков, передышка. Мыс уже позади.','Щепка выдала быструю струю у скал.','В протоке парус снова наполнился.'],
+['Ближний огонь сместился. Это фонарь на буе.','На линии курса остался один огонь.','Три вспышки и пауза. Всё как в журнале.','С высоты видно, какой огонь стоит на башне.'],
+['Цепь соскользнула с крюка.','С берега ответили двумя вспышками. Цепь ушла под воду.','Один поворот стопора освободил лебёдку.','За мысом нашлась лестница к маяку.'],
+['Борта сошлись точно по килю.','Последняя доска встала по отметке.','Старые отверстия подсказали форму борта.','У соседней лодки нашёлся подходящий образец.'],
+['Рейка расправила полотно.','Край теперь едва касается гика.','Один шов убрал провисание.','Малый парус поймал ветер.'],
+['Заплату прижало к доскам.','На песке удалось плотно забить шов.','Виновата одна щель под скамьёй. Шов затянут.','Сосновая смола запечатала щель.'],
+['Со шхуны указали путь к берегу.','Туман редеет. Прямо по курсу видна крыша.','Под килем два метра. Здесь поворот к пристани.','Камыши расступились у деревянного настила.'],
+['Лодку теперь легко вытянуть на берег.','Все три пункта закрыты.','С полным грузом дно осталось сухим.','Рыбак вернулся с улыбкой и попросил ещё круг.']]
+const titles=['Остров маяка','Остров мастеров'],cards=['Парус','Якорь','Линза','Компас'],questions=['Что можно использовать иначе?','Где провести черту и сказать «достаточно»?','Какое сомнение можно проверить за один шаг?','Каким ещё путём можно прийти к цели?']
+let land=0,a=[],goal='',step='',mode=0,log=[],timer,draft=[],left,end
+const scenes=()=>[q,repair,strait][land]
+const result=i=>effects[land*5+i][a[i]]
+function add(t,s){let x=document.createElement(t);x.textContent=s;el('section').append(x);return x}
+function btn(s,f,c=''){let b=add('button',s);b.onclick=f;b.className=c;return b}
+function field(s,v=''){let x=add('textarea','');x.rows=2;x.placeholder=s;x.value=v;x.maxLength=300;x.setAttribute('aria-label',s);return x}
+function page(k,t,p='',done=false){
+atlas.hidden=true;el('aside').className='';el('#story').style.display='';el('#fork').style.display=land===2?'':'none';el('footer').textContent='Личные записи исчезнут при перезагрузке. '+(storageOK?'На устройстве сохраняются только острова и карты.':'Прогресс доступен только в этой вкладке.');clearInterval(timer);el('section').innerHTML=''
+el('#tower').style.display=land?'none':'';el('#alt').style.display=land===1?'':'none'
+el('#beam').setAttribute('transform',land===2?'translate(-22 60)':land?'translate(20 75)':'')
+el('#beam path').style.display=land?'none':'';el('#beam').style.opacity=done?1:.08+a.length*.04
+let path=el('#route'),pt=path.getPointAtLength(path.getTotalLength()*(done?1:a.length*.18))
+el('#boat').style.transform='translate('+pt.x+'px,'+pt.y+'px)'
+el('nav').innerHTML='0'+(land+1)+' · '+titles[land]+'<span></span>'+a.length+' / 5'
+el('#event').innerHTML=!land&&a.length===3?'<circle class="spark" cx="187" cy="483" r="52" fill="url(#halo)"/><circle cx="187" cy="483" r="5" fill="#ffffbf"/>':!land&&a.length===4?'<path d="M383 519Q437 584 551 532" fill="none" stroke="#132431" stroke-width="8" stroke-dasharray="9 3"/>':''
+add('small',k);add('h1',t);if(p)add('p',p);scrollTo(0,0)}
+const strait=[
+['Два пролива','На рассвете нужно доставить письмо на остров. Восточный пролив короткий, но мелкий. Западный длиннее, зато там ветер.','Сверну письмо в трубку и возьму лёгкую байдарку','Решу, сколько времени могу потратить на обход','Проверю глубину у входа в пролив','Заберусь на утёс и поищу проход между рифами'],
+['Голос с берега','Один рыбак кричит «Держись правее!», второй машет влево.','Попрошу показать, куда бы они пошли на моей лодке','Выберу один ориентир и буду держаться его','Узнаю, кто из них сегодня выходил в море','Отойду на вёслах туда, откуда видны оба берега'],
+['Смена ветра','Ветер развернул лодку. Впереди белая полоса пены.','Поставлю парус под углом к ветру','Уберу парус до конца порывов','Брошу ветку и прослежу её путь','Пройду под защитой скал'],
+['Точка возврата','Впереди арка. За ней течение понесёт лодку вперёд. Вернуться можно будет только вечером.','Закреплю страховочную верёвку на скале','Сверю время с намеченным сроком','Проверю, видна ли пристань за аркой','Обойду арку пешком по уступу'],
+['Письмо','На пристани два почтовых ящика. На конверте только рисунок звезды.','Поднесу конверт к свету','Открою судовую книгу с правилами доставки','Сравню звезду с клеймами на крышках','Пойду по следам почтальона']]
+effects.push(
+['Байдарка скользнула над песчаной отмелью.','До заката далеко. Можно идти с ветром.','На шесте всего две пяди воды. Берёшь западнее.','Сверху видно узкую полоску глубокой воды.'],
+['Оба указали на одну скалу с разных сторон.','Красный буй остаётся точно по носу.','У первого ещё мокрые сети. Он рассказывает о мели.','Отсюда виден свободный проход.'],
+['Лодка пошла зигзагом, приближаясь к острову.','Когда стихло, арка оказалась прямо по курсу.','Ветка описала круг. Ты обошёл водоворот.','В тени утёса вода гладкая как стекло.'],
+['Верёвки хватило до первого причала.','В запасе два часа. Лодка проходит под аркой.','За каменной колонной виден настил. Можно идти.','С уступа к пристани спускается лесенка.'],
+['На просвет видна надпись «Север». Письмо в нужном ящике.','В книге указан ящик для звёздной почты. Крышка захлопнулась.','У одной звезды тоже семь лучей. Письмо доставлено.','Следы привели к дому смотрителя. Он принял письмо.'])
+titles.push('Остров развилки')
+const key='porog-v3-marks',visited=new Set(),deck=new Set()
+let storageOK=true
+try{let [v,d]=JSON.parse(localStorage.getItem(key)||'[[],[]]');v.forEach(i=>visited.add(i));d.forEach(i=>deck.add(i))}catch(e){storageOK=false}
+function record(){visited.add(land);deck.add(mode);try{localStorage.setItem(key,JSON.stringify([[...visited],[...deck]]))}catch(e){storageOK=false}}
+const atlas=el('#atlas'),ocean=el('#ocean')
+function enter(i){if(i!==2||visited.size){land=i;start()}}
+const shapes=['M-86 12L-70-12 -43-15 -28-40 2-36 19-60 45-49 57-18 83-6 69 26 39 29 6 47 -30 32 -62 43Z','M-84 0L-57-33 -32-23 -7-46 12-36 50-54 70-18 91 5 61 15 34 44 -12 33 -39 46 -68 32Z','M-72-23L-41-44 -9-35 10-53 53-40 87-9 58 26 25 41 12 11 -16 6 -27 43 -65 29 -85 6Z']
+function makeMap(){
+el("#chart").onclick=e=>{let g=e.target.closest("[data-island]");if(g)enter(Number(g.dataset.island))}
+let chart='<path d="M75 558 Q300 547 199 380 T527 242 Q677 405 430 459" stroke="#f1c88d" stroke-width="2" fill="none" stroke-dasharray="5 10"/>'
+;[[199,380],[527,242],[430,459]].forEach(([x,y],i)=>{
+let closed=i===2&&!visited.size
+chart+='<g data-island="'+i+'" style="cursor:pointer" transform="translate('+x+' '+y+')" opacity="'+(closed?.52:1)+'">'+[1.52,1.34,1.18,1].map((s,k)=>'<path d="'+shapes[i]+'" transform="scale('+s+')" stroke="'+(k===3?'#ffe0ab':'#71b9b5')+'" opacity="'+[.18,.34,.6,1][k]+'" fill="'+(k===3?'#dbb980':'#1f626b')+'"/>').join('')+'<path d="'+shapes[i]+'" transform="scale(.89)" fill="#347568"/><path d="M-61 16L-30-24 -20-15 0-48 38 14Z" fill="#163c46"/><path d="M-19-15L0-48 17-20 1-27 -5-21 -10-25Z" fill="#f3deb7"/>'
+for(let j=0;j<8;j++)chart+='<use href="#pine" transform="translate('+(j*13-49)+' '+(-12+Math.sin(j*2)*9)+') scale(.48)" fill="#112e39"/>'
+chart+='<circle cy="-12" r="31" fill="#0b2331" stroke="#ffda91" stroke-width="3"/><text y="-1" text-anchor="middle" fill="#ffe2aa" font-size="33">'+(closed?'?':visited.has(i)?'✓':'0'+(i+1))+'</text></g>'
+})
+el('#chart').innerHTML=chart
+for(let i=0;i<3;i++){let b=el('#pin'+i);b.disabled=i===2&&!visited.size;b.onclick=()=>enter(i);b.textContent=titles[i]}
+}
+function home(){a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Пять решений в море и один шаг в реальной жизни.')
+el('aside').className='map';atlas.hidden=false;el('#story').style.display='none';makeMap()
+el('nav').innerHTML='Карта<span></span>Пройдено '+visited.size+' / 3'
+titles.forEach((s,i)=>{let b=btn('',()=>enter(i));b.disabled=i===2&&!visited.size;b.innerHTML='<strong>'+(visited.has(i)?'✓ ':'0'+(i+1)+'　')+s+'</strong><em>'+['Хочу начать, но всё откладываю','Начал и застрял на полпути',b.disabled?'Откроется после первого путешествия':'Не могу выбрать между двумя путями'][i]+'</em>'})
+btn('Коллекция карт　'+deck.size+' / 4',collection,'go')
+if(log.length)btn('Скачать дневник · '+log.length,save)
+}
+const icons=['M30 7V45H7Q24 31 30 7ZM36 18L52 45H36ZM5 51H55','M30 18V53M15 24H45M7 36Q10 51 30 53Q51 51 53 36M4 42L7 35 14 39M46 39L53 35 56 42M30 6a6 6 0 1 0 .1 0','M25 7a18 18 0 1 0 .1 0M38 38L54 54M14 25Q15 16 24 15','M30 4a26 26 0 1 0 .1 0M17 45L25 25 43 15 35 35Z M25 25L35 35']
+function collection(){
+page('Архипелаг · '+deck.size+' / 4','Коллекция карт','Заверши путешествие с выбранной картой, чтобы открыть её. Одну и ту же карту можно брать снова.')
+let grid=add('div','');grid.className='grid'
+cards.forEach((s,i)=>{let b=btn('',()=>{page('Коллекция · '+names[i],s,questions[i]);add('blockquote',tasks[i]);btn('← Все карты',collection);btn('К островам',home,'go')});grid.append(b);b.disabled=!deck.has(i);b.innerHTML='<svg viewBox="0 0 60 60"><path d="'+icons[i]+'" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"/></svg><strong>'+s+'</strong><em>'+names[i]+(b.disabled?' · закрыто':'')+'</em>'})
+btn('← К островам',home,'back')}
+let ctx
+ocean.onclick=async()=>{try{
+if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)()
+let buf=ctx.createBuffer(1,ctx.sampleRate*8,ctx.sampleRate),data=buf.getChannelData(0)
+for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+for(let j of [0,1]){let src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),wave=ctx.createOscillator(),depth=ctx.createGain()
+src.buffer=buf;src.loop=true;filter.frequency.value=j?1250:390;gain.gain.value=j?.035:.12;wave.frequency.value=j?.13:.087;depth.gain.value=gain.gain.value*.77;wave.connect(depth);depth.connect(gain.gain);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);wave.start();src.start(0,j*3)}
+await ctx.resume()}else if(ctx.state==='running')await ctx.suspend();else await ctx.resume()
+let on=ctx.state==='running';ocean.textContent=on?'Море · вкл':'Море · выкл';ocean.setAttribute('aria-pressed',on)
+}catch(e){ocean.textContent='Звук недоступен'}}
+function start(){page('Зов · '+titles[land],land===2?'Между чем выбираешь?':land?'Что осталось доделать?':'Что давно хочется начать?','Запиши одно дело или просто держи его в уме.')
+let x=field(land===2?'Например, показать демо или ещё доработать':land?'Например, закончить первый уровень':'Например, показать идею игры',goal)
+btn('Отчалить →',()=>{goal=x.value.trim();play()},'go');btn('← К островам',home,'back')}
+function undo(){a.pop();play()}
+function play(){let i=a.length;if(i===5)return reveal()
+let [t,p,...opts]=scenes()[i];page((i<2?'Зов':'Порог')+' · '+(i+1)+' / 5',t)
+if(i)add('blockquote',result(i-1));add('p',p)
+for(let j=0;j<4;j++){let v=(j+i+land)%4;btn(opts[v],()=>{a.push(v);play()},'choice').dataset.i=['Ⅰ','Ⅱ','Ⅲ','Ⅳ'][j]}
+btn(i?'← Изменить ход':'← К делу',i?undo:start,'back')}
+function reveal(){let c=names.map((_,j)=>a.filter(v=>v===j).length),top=names.map((_,j)=>j).filter(j=>c[j]===Math.max(...c))
+page('Отражение · пять решений',top.map(j=>names[j]).join(' и '))
+add('blockquote',result(4))
+top.forEach(j=>add('p',names[j]+' · '+c[j]+' из 5 раз ты выбираешь '+ways[j]+'.\n«'+scenes()[a.indexOf(j)][2+j]+'»'))
+add('p','Это итог одной партии. Какой подход попробуешь в своём деле?')
+names.forEach((s,j)=>btn(s+' · '+ways[j],()=>{mode=j;card()}));btn('← Изменить ход',undo,'back')}
+function card(tiny=false){page('Карта «'+cards[mode]+'» · '+names[mode],questions[mode],goal)
+let example=land===2?(tiny?['Назови третий вариант.','Выбери один критерий.','Запиши главный вопрос.','Представь один день после выбора.']:['Придумай пробный шаг, который объединяет оба пути.','Сравни оба варианта по одному важному для тебя критерию.','Выбери спорное предположение и найди один факт, который его проверит.','Представь, что выбор уже сделан. Опиши первый час на каждом пути.'])[mode]:tiny?['Надиктуй одну фразу.','Напиши только заголовок.','Проверь один факт.','Сделай один набросок от руки.'][mode]:land?['Замени недостающую деталь временной и посмотри на целое.','Назови один обязательный штрих и сделай только его.','Проверь уже готовую часть на одном примере.','Попробуй пройти свой проект глазами новичка.'][mode]:tasks[mode]
+add('blockquote',example)
+let x=field(tiny?'Что можно сделать за минуту?':'Мой шаг за пять минут',draft[mode]||'')
+x.oninput=()=>draft[mode]=x.value
+btn('Начать · '+(tiny?'1 минута':'5 минут'),()=>{step=x.value.trim()||example;act(tiny?60:300)},'go')
+btn('← Сменить подход',reveal,'back')}
+function act(seconds){page('Испытание · '+cards[mode],'Время попробовать',step)
+let out=add('output','');out.setAttribute('aria-live','off')
+left=seconds;end=Date.now()+left*1000
+let pause=btn('Пауза',()=>{if(end){tick();if(!left)return;end=0;pause.textContent='Продолжить'}else{end=Date.now()+left*1000;pause.textContent='Пауза'}})
+function tick(){if(!end)return;left=Math.max(0,Math.ceil((end-Date.now())/1000));out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left){clearInterval(timer);pause.hidden=true;out.textContent='Время вышло';out.style.fontSize='32px'}}
+timer=setInterval(tick,250);tick()
+btn('Вернуться в гавань',finish,'go');btn('Уменьшить шаг до минуты',()=>card(true),'back');btn('Сменить подход',reveal,'back')}
+function finish(){page('Возвращение','Что произошло?','Даже если не получилось, что ты теперь знаешь о своём деле?')
+let x=field('Я заметил…'),y=field('В следующий раз я…')
+btn(land===2?'Зажечь звезду':land?'Зажечь огни мастерской':'Зажечь маяк',()=>{
+let note=[goal,names[mode]+' · '+step,x.value&&'Наблюдение — '+x.value,y.value&&'Следующий шаг — '+y.value].filter(Boolean).join('\n\n')
+log.push([titles[land],...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),note].join('\n\n'))
+let unlocked=!visited.size,newCard=!deck.has(mode);record();page('Дневник · '+titles[land],land===2?'Звезда зажглась':land?'В окнах горит свет':'Маяк зажжён',note,true)
+if(unlocked)add('blockquote','На карте появился Остров развилки.');if(newCard)add('p','В коллекции новая карта «'+cards[mode]+'».');btn('Скачать дневник',save,'go');btn('Карта островов',home)},'go')}
+function save(){let b=document.createElement('a');b.href=URL.createObjectURL(new Blob(['\ufeffПОРОГ\n\n'+log.join('\n\n✦\n\n')],{type:'text/plain;charset=utf-8'}));b.download='Porog-diary.txt';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)}
+home()
+</script></html>
