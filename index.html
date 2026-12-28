@@ -301,6 +301,7 @@ function supplies(){
  }
  if(route==='side'){time--;trust+=2}
  if(route==='direct')time++
+ if(trial!==null){if(trial%2)trust++;else time++}
  return [Math.max(0,time),energy,trust]
 }
 function bonus(v){
@@ -376,11 +377,12 @@ function meeting(){
   hud()
   btn(actions[a[0]][0]+' → '+detours[land].scene[0]+' · время -1, доверие +2',()=>{route='side';play()},'go')
   btn('Остаться на курсе → '+scenes()[2][0]+' · время +1',()=>{route='direct';play()})
+  trialMenu()
   btn('← Изменить второй ход',undo,'back')
 }
 function undo(){
   if(a.length===2&&route!==null)route=null
-  else {a.pop();motives.length=a.length}
+  else {if(a.length<=2)trial=null;a.pop();motives.length=a.length}
   play()
 }
 function add(t,s){let x=document.createElement(t);x.textContent=s;el('section').append(x);return x}
@@ -514,10 +516,15 @@ function buy(i){
  if(!talents[i]||learned.has(i)||points()<1||(i%3&&!learned.has(i-1)))return
  learned.add(i);persist()
 }
+let trial=null,memories=[null,null,null,null]
 function restore(){
  try{
-  const [v,d,c,l=[],f=[]]=JSON.parse(localStorage.getItem(key)||'[[],[]]')
+  const [v,d,c,l=[],f=[],m=[]]=JSON.parse(localStorage.getItem(key)||'[[],[]]')
   const valid=(xs,n)=>Array.isArray(xs)?xs.filter(i=>Number.isInteger(i)&&i>=0&&i<n):[]
+  memories=Array.from({length:4},(_,i)=>{
+   const p=m?.[i]
+   return Array.isArray(p)&&[0,1].includes(p[0])&&(p[1]===null||valid([p[1]],24).length)?p.slice(0,2):null
+  })
   valid(v,4).forEach(i=>visited.add(i));valid(d,4).forEach(i=>deck.add(i))
   if([0,1,2].includes(c))captain=c
   valid(f,6).forEach(i=>endings.add(i))
@@ -590,8 +597,8 @@ function voyage(i,path){
 }
 const cottage='<path fill="#243b54" d="M470 481V392L536 340 603 392V450Z"/><path d="M450 400L536 321 620 397 602 402 536 349 471 407Z" fill="#3972ad"/><path fill="#ffd89a" d="M490 404h22v28h-22zm42 4h26v47h-26zm40-4h18v27h-18Z"/><path d="M531 461L437 529M550 461L456 529" stroke="#efbc7a" stroke-width="8" stroke-dasharray="5 3"/>'
 const observatory='<path d="M461 479V383A80 80 0 0 1 621 383V447Z" fill="#13283b"/><path d="M458 383A83 83 0 0 1 624 383Z" fill="#517299"/><path d="M541 307V381M456 384H626M462 411H615" stroke="#fdd79c" stroke-width="6"/><path d="M542 354L448 267" stroke="#efbe89" stroke-width="26"/><circle cx="448" cy="267" r="52" fill="url(#halo)" class="spark"/><g fill="#ffdd97"><circle cx="497" cy="436" r="9"/><circle cx="541" cy="436" r="9"/><circle cx="585" cy="436" r="9"/></g>'
-function record(){visited.add(land);deck.add(mode);persist()}
-function persist(){try{localStorage.setItem(key,JSON.stringify([[...visited],[...deck],captain,[...learned],[...endings]]))}catch(e){storageOK=false}}
+function record(){memories[land]=[Number(route==="direct"),trial];visited.add(land);deck.add(mode);persist()}
+function persist(){try{localStorage.setItem(key,JSON.stringify([[...visited],[...deck],captain,[...learned],[...endings],memories]))}catch(e){storageOK=false}}
 const atlas=el('#atlas'),ocean=el('#ocean')
 const tiers=['Юнга','Матрос','Штурман','Старпом','Капитан архипелага']
 const level=()=>Math.min(4,visited.size)
@@ -674,7 +681,7 @@ if(typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)
 el('#chart').innerHTML=chart
 for(let i=0;i<4;i++){let b=el('#pin'+i);b.disabled=locked(i);b.onclick=()=>enter(i);b.textContent=titles[i]}
 }
-function home(){motives=[];if(a.length===5)transition('Архипелаг');route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Мама оставила тебе карту с четырьмя вырезанными окнами. В каждом порту хранится её фрагмент.')
+function home(){trial=null;motives=[];if(a.length===5)transition('Архипелаг');route=null;a=[];goal='';draft=[];page('Морской дневник · 10–15 минут','Выбери остров','Мама оставила тебе карту с четырьмя вырезанными окнами. В каждом порту хранится её фрагмент.')
 el('aside').className='map';atlas.hidden=false;el('#story').style.display='none';makeMap()
 el('nav').innerHTML='<button id="quickSkills">Навыки · '+points()+'</button><span></span>Острова '+(level()+Number(finished(0))+Number(finished(1)))+' / 6'
 el('#quickSkills').onclick=skills
@@ -721,7 +728,57 @@ add('p',p)
 for(let j=0;j<4;j++){let v=(j+i+land)%4;const b=btn(opts[v]+(used.has(sceneKey(i))?"\nИтог — "+consequence(i,v):""),()=>{a.push(v);play()},'choice');b.dataset.change=resourceNote(i,v);if(i===4&&bonus(v))b.className+=' special';b.dataset.i=['1','2','3','4'][j]}
 if(remaining()>0&&!used.has(sceneKey(i)))btn('Подзорная труба · показать исходы ('+remaining()+' из '+charges()+')',()=>{used.add(sceneKey(i));play()},'back')
 btn(i?'← Изменить ход':'← К делу',i?undo:start,'back')}
-// Motives are self-reported. Only aggregate counts survive a reload.
+// Only indices of published story choices are saved, never journal text.
+const trials=[
+ ['На старой пристани погасли все фонари. До прихода лодки одна минута.','Поймать последний луч солнца в зеркало','Гребец замечает блик и сразу находит причал.','Раздать рыбакам по свече','На мостках вырастает живая цепочка огней.'],
+ ['На парусе зияет дыра. Есть обрезок ткани с твоим рисунком.','Пришить как есть, оставив видимым первый эскиз','Ветер наполняет парус. До заката ещё далеко.','Предложить команде закончить рисунок вместе','На парусе теперь целая стая птиц. Каждый узнаёт свою.'],
+ ['На воротах надпись «После заката не звонить». За воротами ждут почту.','Пропустить сумку по тросу поверх ворот','Письма уже на той стороне, а колокол молчит.','Постучать и узнать, кому мешает звон','За стеной лазарет. Дежурный показывает тихий вход.'],
+ ['Две лодки спорят, кому первым войти в узкий канал.','Ввести очередь по осадке','Пока вода высока, обе лодки успевают пройти.','Передать сигнальный флаг младшей рулевой','Она разводит лодки по очереди. Теперь ей машут с обоих бортов.'],
+ ['Якорь застрял в иле. Ладони уже горят.','Сделать передышку и дождаться волны','Волна поднимает нос и сама выдёргивает якорь.','Позвать смену к вороту','Четыре пары рук выбирают цепь за один оборот.'],
+ ['У мальчика на причале рассыпался ящик с инструментами. Он прячет руки за спину.','Подставить крышку под катящиеся гайки','Последняя гайка останавливается у края. Можно отчаливать.','Спросить, что ему сейчас нужно','«Подержи фонарь». Мальчик сам чинит дно ящика.'],
+ ['На двух картах разная глубина. На воде видна свежая отметка прилива.','Сверить отметку с осадкой и идти','Под килем остаётся ровно ладонь. Переправа позади.','Померить глубину вместе с лодочниками','На причале появляется общая лоция с сегодняшней датой.'],
+ ['Перевозчик обещал вернуться до темноты. Над водой уже туман.','Подготовить запасную лодку','Лодка на воде как раз к первому просвету.','Зажечь огонь и дождаться перевозчика','Из тумана доносится плеск. «Я знал, что вы здесь».'],
+ ['Все хотят срезать путь через отмель. Ты замечаешь под водой обломок мачты.','Сразу крикнуть о мачте и сменить курс','Лодка огибает обломок без остановки.','Вместе выставить предупреждающий буй','Следом идёт баркас. С палубы машут в знак благодарности.'],
+ ['За поворотом блестит незнакомая бухта. На борту письмо, которого ждут к ужину.','Отметить бухту на карте и доставить письмо','Конверт ложится на стол раньше горячего хлеба.','Попросить местного рыбака показать сквозной проход','Вы успеваете к ужину вдвоём. Рыбак остаётся на чай.'],
+ ['Для носа лодки вырезаны две птицы. Тебе нравится простая, команда выбрала золотую.','Установить простую и сохранить узор дерева','Птица точно встаёт в паз. Можно поднимать парус.','Рассказать, чем дорога каждая из них','Матрос берёт кисть. У деревянной птицы появляется золотой глаз.'],
+ ['Перед выходом юнга роняет багор. Все смеются, а он молчит.','Шуткой переключить внимание на себя','Пока все смеются, юнга ловко подхватывает багор.','Остаться рядом и спросить, что случилось','«Я боюсь глубины». Вы договариваетесь стоять вахту вместе.']
+]
+const echoes=[
+ ['Третий колокол снова поёт. Слышишь?','Твой свет до сих пор помогает лодкам найти берег.'],
+ ['Помнишь доску от моей первой лодки? Дерево держится.','Я с рассвета жду тебя у причала, как и обещал.'],
+ ['Новый рукав теперь есть на каждой почтовой карте.','С тех пор почта ходит твоим курсом.'],
+ ['В гроте до сих пор просят повторить тот спектакль.','На премьере я снова волновалась. Вспомнила наш разговор и вышла.']
+]
+function trialText(code){
+ const id=Math.floor(code/2),offset=1+2*(code%2)
+ return compassRoles[id][0]+' · '+trials[id][offset]+'\n'+trials[id][offset+1]
+}
+function trialMenu(){
+ const past=memories[land]
+ if(past){
+  add('blockquote',guides[land][0]+' · «'+echoes[land][past[0]]+'»')
+  if(past[1]!==null)add('p','В прошлый раз здесь · '+trialText(past[1]))
+ }
+ if(trial!==null)add('blockquote',trialText(trial)+(trial%2?' · доверие +1':' · время +1'))
+ const leaders=rankRoles(bearings).filter(x=>x.n&&x.n===Math.max(...bearings))
+ if(!leaders.length)return
+ btn(trial===null?'Личное испытание · '+leaders.map(x=>compassRoles[x.id][0]).join(' / '):'Изменить решение',()=>{
+  if(leaders.length===1)return challenge(leaders[0].id)
+  page('Личное испытание','Чей путь выбрать?','Эти мотивы встречались одинаково часто. Выбери один сюжет.')
+  for(const {id} of leaders)btn(compassRoles[id][0]+' · '+compassRoles[id][1],()=>challenge(id))
+  btn('← К встрече',meeting,'back')
+ })
+ if(trial!==null)btn('Отменить испытание',()=>{trial=null;meeting()},'back')
+}
+function challenge(id){
+ const [scene,quick,,together]=trials[id]
+ page(guides[land][0]+' · '+compassRoles[id][0],'На пристани',scene)
+ add('em','По мотивам завершённых путешествий')
+ btn(quick+' · время +1',()=>{trial=id*2;meeting()})
+ btn(together+' · доверие +1',()=>{trial=id*2+1;meeting()})
+ btn('← К встрече',meeting,'back')
+}
+
 const compassRoles=[
  ['Маг','Изменить ситуацию одним точным ходом','Замечаешь, как изменить саму задачу.','В поиске прорыва легко пропустить простой шаг.','Попробуй самый обычный способ в течение минуты.'],
  ['Творец','Сделать что-то по-своему','Даёшь идее форму из того, что под рукой.','Доработка может отодвигать первый показ.','Покажи кому-нибудь черновик с одной недоделкой.'],
@@ -812,7 +869,7 @@ function finish(){page('Возвращение','Что произошло?','Д
 let x=field('Я заметил…'),y=field('В следующий раз я…')
 btn(land===3?'Открыть занавес':land===2?'Зажечь звезду':land?'Зажечь огни мастерской':'Зажечь маяк',()=>{
 let note=[goal,names[mode]+' · '+step,x.value&&'Наблюдение — '+x.value,y.value&&'Следующий шаг — '+y.value].filter(Boolean).join('\n\n')
-log.push([titles[land],guides[land][0]+' · '+weather[chance][0]+' · '+gear[a[0]]+' · '+(route==='side'?actions[a[0]][0]:'Остаться на курсе'),...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),summary(),note+rememberRoles()].join('\n\n'))
+log.push([titles[land],guides[land][0]+' · '+weather[chance][0]+' · '+gear[a[0]]+' · '+(route==='side'?actions[a[0]][0]:'Остаться на курсе'),...a.map((v,i)=>scenes()[i][0]+' · '+scenes()[i][2+v]+' — '+result(i)),summary(),note+(trial===null?'':'\n\nНа пристани · '+trialText(trial))+rememberRoles()].join('\n\n'))
 const previous=awards(),oldLevel=level();let unlocked=!visited.size,newCard=!deck.has(mode);record();page('Дневник · '+titles[land],land===3?'Первый показ состоялся':land===2?'Звезда зажглась':land?'В окнах горит свет':'Маяк зажжён',note,true)
 add('blockquote',guides[land][0]+' · «'+(route==='side'?['Завтра проверю крепление третьего колокола. Спасибо за разведку.','Теперь в твоей лодке есть частичка моей.','Нарисуешь мне новый рукав на карте?','Грот всё ещё повторяет твои слова.']:['Твой огонь видно с самой отмели.','Завтра с утра можем выйти вместе.','Теперь ты тоже знаешь дорогу к почте.','А я ведь тоже волнуюсь перед каждым выходом.'])[land]+'»')
 controls([route+land],'Слушать · '+guides[land][0])
