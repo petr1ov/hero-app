@@ -184,3 +184,29 @@ assert(bearings.every(x=>x===2))
 home();showCompass(true);click(1);click(0);click(0);assert.equal(motives.length,0)
  `,{document,localStorage:{getItem(){return null},setItem(){}},innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},setInterval(){},assert})
 })
+
+test('Personal trials, ties, rollback and local memories',()=>{
+ let data={}
+ const storage={getItem:k=>data[k],setItem:(k,v)=>data[k]=v}
+ vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
+ const clickText=s=>el('section').items.find(x=>x.tag==='button'&&x.textContent.startsWith(s)).onclick()
+ for(let n=0;n<4;n++)for(let code=0;code<24;code++){
+  home();land=n;a=[0,1];route=null;bearings.fill(0);bearings[code>>1]=2
+  const base=supplies()
+  meeting();clickText('Личное испытание');clickText(trials[code>>1][1+2*(code%2)])
+  assert.equal(trial,code)
+  assert.equal(supplies()[code%2?2:0],base[code%2?2:0]+1)
+  clickText('Отменить испытание');assert.equal(trial,null)
+  clickText('Личное испытание');clickText(trials[code>>1][1+2*(code%2)])
+  route=code%2?'direct':'side';a.push(0,0,0);mode=0;finish()
+  el('section').items.find(x=>x.tag==='button').onclick()
+  assert(log.at(-1).includes(trialText(code)))
+  home();memories.fill(null);restore();assert.equal(memories[n][1],code)
+  land=n;a=[0,1];meeting()
+  assert(el('section').items.some(x=>x.textContent.includes(echoes[n][code%2])))
+ }
+ bearings.fill(1);meeting();clickText('Личное испытание');clickText('Шут');clickText(trials[11][1]);undo()
+ assert.equal(trial,null)
+ localStorage.setItem(key,'[[0],[1],0,[],[]]');restore();assert(memories.every(x=>x===null))
+ `,{document,localStorage:storage,innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
+})
