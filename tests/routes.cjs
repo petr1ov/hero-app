@@ -210,3 +210,22 @@ test('Personal trials, ties, rollback and local memories',()=>{
  localStorage.setItem(key,'[[0],[1],0,[],[]]');restore();assert(memories.every(x=>x===null))
  `,{document,localStorage:storage,innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
 })
+
+test('Second choices survive reload independently of motives and old saves',()=>{
+ let data=''
+ const storage={getItem:k=>k==='porog-v3-marks'?data:null,setItem:(k,v)=>{data=v}}
+ vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
+ for(land=0;land<4;land++)for(let v=0;v<4;v++){
+  a=[0,v,2,1,0];route='direct';mode=0;motives=[null,5,null,null,null]
+  showCompass(false)
+  const detail=el('section').items.find(x=>x.tag==='details')
+  assert(detail.items[2].textContent.includes('Опекун'))
+  record();memories.fill(null);restore()
+  assert.equal(memories[land][2],v)
+  a=[1,(v+1)%4];route=null;meeting()
+  assert(el('section').items.some(x=>x.textContent?.includes(traces[land][v])))
+ }
+ localStorage.setItem(key,'[[0],[1],0,[],[],[[1,null],[0,null,33]]]')
+ restore();assert.equal(memories[0].length,2);assert.equal(memories[1].length,2)
+ `,{document,localStorage:storage,innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
+})

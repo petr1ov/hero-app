@@ -523,7 +523,7 @@ function restore(){
   const valid=(xs,n)=>Array.isArray(xs)?xs.filter(i=>Number.isInteger(i)&&i>=0&&i<n):[]
   memories=Array.from({length:4},(_,i)=>{
    const p=m?.[i]
-   return Array.isArray(p)&&[0,1].includes(p[0])&&(p[1]===null||valid([p[1]],24).length)?p.slice(0,2):null
+   return Array.isArray(p)&&[0,1].includes(p[0])&&(p[1]===null||valid([p[1]],24).length)?p.slice(0,[0,1,2,3].includes(p[2])?3:2):null
   })
   valid(v,4).forEach(i=>visited.add(i));valid(d,4).forEach(i=>deck.add(i))
   if([0,1,2].includes(c))captain=c
@@ -597,7 +597,7 @@ function voyage(i,path){
 }
 const cottage='<path fill="#243b54" d="M470 481V392L536 340 603 392V450Z"/><path d="M450 400L536 321 620 397 602 402 536 349 471 407Z" fill="#3972ad"/><path fill="#ffd89a" d="M490 404h22v28h-22zm42 4h26v47h-26zm40-4h18v27h-18Z"/><path d="M531 461L437 529M550 461L456 529" stroke="#efbc7a" stroke-width="8" stroke-dasharray="5 3"/>'
 const observatory='<path d="M461 479V383A80 80 0 0 1 621 383V447Z" fill="#13283b"/><path d="M458 383A83 83 0 0 1 624 383Z" fill="#517299"/><path d="M541 307V381M456 384H626M462 411H615" stroke="#fdd79c" stroke-width="6"/><path d="M542 354L448 267" stroke="#efbe89" stroke-width="26"/><circle cx="448" cy="267" r="52" fill="url(#halo)" class="spark"/><g fill="#ffdd97"><circle cx="497" cy="436" r="9"/><circle cx="541" cy="436" r="9"/><circle cx="585" cy="436" r="9"/></g>'
-function record(){memories[land]=[Number(route==="direct"),trial];visited.add(land);deck.add(mode);persist()}
+function record(){memories[land]=[Number(route==="direct"),trial,a[1]];visited.add(land);deck.add(mode);persist()}
 function persist(){try{localStorage.setItem(key,JSON.stringify([[...visited],[...deck],captain,[...learned],[...endings],memories]))}catch(e){storageOK=false}}
 const atlas=el('#atlas'),ocean=el('#ocean')
 const tiers=['Юнга','Матрос','Штурман','Старпом','Капитан архипелага']
@@ -753,10 +753,20 @@ function trialText(code){
  const id=Math.floor(code/2),offset=1+2*(code%2)
  return compassRoles[id][0]+' · '+trials[id][offset]+'\n'+trials[id][offset+1]
 }
+const traces=[
+ ['На твоём плоту теперь возят масло к маяку.', 'На причале появились три крючка для самого нужного.', 'Мы отметили на борту предельную осадку.', 'На пешей тропе теперь стоят вешки.'],
+ ['В кармане паруса теперь лежит лёгкая рейка.', 'По твоему подгибу мы укоротили ещё два паруса.', 'По меткам провеса нашли слабый шов.', 'Треугольный парус уже просят соседи.'],
+ ['Рыбаки вырезали модель лодки и показывают на ней проход.', 'На твоём ориентире теперь горит фонарь.', 'Свежие промеры мы записываем на доске у пристани.', 'Нашлось место, откуда видны оба берега. Там поставили буй.'],
+ ['Твоя двойная ширма теперь ездит с труппой.', 'Герои первой сцены получили отдельный спектакль.', 'В последнем ряду оставили место для проверки силуэтов.', 'Вчера дети сыграли целую сказку без декораций.']
+]
 function trialMenu(){
  const past=memories[land]
  if(past){
   add('blockquote',guides[land][0]+' · «'+echoes[land][past[0]]+'»')
+  if(past.length===3){
+   add('small','Прошлое плавание · '+scenes()[1][2+past[2]])
+   add('p',traces[land][past[2]]+(past[2]===a[1]?' Сегодня ты повторяешь свой ход.':' Сегодня ты пробуешь другой путь.'))
+  }
   if(past[1]!==null)add('p','В прошлый раз здесь · '+trialText(past[1]))
  }
  if(trial!==null)add('blockquote',trialText(trial)+(trial%2?' · доверие +1':' · время +1'))
@@ -827,6 +837,17 @@ function showCompass(history){
  page(history?'Завершённые путешествия':'Отражение · эта партия','Карта поведения',total?'Отмечено мотивов · '+total+'. Один ответ даёт один голос. Тень — возможная ловушка для размышления.':'После пяти ходов выбери «Разобрать мотивы». Здесь соберутся твои ответы за завершённые путешествия.')
  btn(history?'← На карту островов':'Выбрать подход к делу →',back,'go')
  if(!history)btn('Изменить ответы',()=>reflectMove(0),'back')
+ if(!history){
+  const detail=add('details','')
+  const head=document.createElement('summary')
+  head.textContent='Пять решений · поступки и мотивы'
+  detail.append(head)
+  a.forEach((v,i)=>{
+   const row=document.createElement('p'),id=motives[i],scene=scenes()[i]
+   row.textContent=scene[0]+' · '+scene[2+v]+' → '+(Number.isInteger(id)?compassRoles[id][1]+' ('+compassRoles[id][0]+')':'мотив не указан')
+   detail.append(row)
+  })
+ }
  if(total)add('blockquote',rows.filter(x=>x.n===rows[0].n).map(x=>compassRoles[x.id][0]).join(' · ')+'\nЧаще всего в твоих ответах. Это наблюдение по игре, а не диагноз.')
  for(const {id,n} of rows){
   if(!history&&!n)continue
