@@ -2,7 +2,8 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
 const vm=require('node:vm')
-const html=require('node:fs').readFileSync(__dirname+'/../index.html','utf8')
+const html=require('../scripts/build.cjs')()
+test('portable copy matches source',()=>assert.ok(html===require('node:fs').readFileSync(__dirname+'/../offline.html','utf8'),'Run node scripts/build.cjs'))
 class Element{
   constructor(tag){this.tag=tag;this.dataset={};this.style={};this.items=[]}
   set innerHTML(x){this.items=[]}
@@ -228,4 +229,19 @@ test('Second choices survive reload independently of motives and old saves',()=>
  localStorage.setItem(key,'[[0],[1],0,[],[],[[1,null],[0,null,33]]]')
  restore();assert.equal(memories[0].length,2);assert.equal(memories[1].length,2)
  `,{document,localStorage:storage,innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
+})
+
+test('separate scripts load in page order and open the map',()=>{
+ const read=file=>require('node:fs').readFileSync(__dirname+'/../'+file,'utf8')
+ const context=vm.createContext({document:{createElement:t=>new Element(t),querySelector:(()=>{const nodes={};return t=>nodes[t]??=new Element(t)})()},
+  localStorage:{getItem(){return null}},innerWidth:390,innerHeight:844,scrollTo(){},clearInterval(){},assert})
+ for(const [,file] of read('index.html').matchAll(/<script src="([^"]+)"/g)){
+  vm.runInContext(read(file),context,{filename:file})
+ }
+ vm.runInContext(`
+  assert(!landing.hidden)
+  el('#embark').onclick()
+  assert(landing.hidden&&!el('main').hidden)
+  assert.equal(takes.hello0,'assets/audio/hello0.wav')
+ `,context)
 })

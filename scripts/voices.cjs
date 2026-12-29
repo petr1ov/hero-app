@@ -4,7 +4,7 @@ const path=require('node:path')
 const {execFileSync}=require('node:child_process')
 const assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'..')
-const page=path.join(root,'index.html'), manifest=path.join(root,'voices.json')
+const page=path.join(root,'src/clips.js'), manifest=path.join(root,'voices.json')
 const html=fs.readFileSync(page,'utf8'), cast=JSON.parse(fs.readFileSync(manifest,'utf8'))
 const marker=/^const takes=(\{.*\})$/m
 const takes=JSON.parse(html.match(marker)[1])
@@ -25,6 +25,7 @@ if(process.argv[2]){
  const batch=path.resolve(process.argv[2])
  const records=JSON.parse(fs.readFileSync(batch,'utf8'))
  assert(Array.isArray(records)&&records.length)
+ const pending=[]
  for(const {key,file,generation_id,voice_id,text} of records){
   const line=lines.get(key)
   assert(line&&!line.generation_id&&!takes[key],'Unknown or already recorded: '+key)
@@ -39,12 +40,16 @@ if(process.argv[2]){
   const data=audio.indexOf('data',12)
   assert(data>=12)
   audio.writeUInt32LE(audio.length-data-8,data+4)
-  takes[key]=audio.toString('base64')
+  assert(/^[a-zA-Z0-9_-]+$/.test(key))
+  takes[key]='assets/audio/'+key+'.wav'
+  pending.push([path.join(root,takes[key]),audio])
   line.generation_id=generation_id
   ids.add(generation_id)
  }
+ for(const [file,audio] of pending)fs.writeFileSync(file,audio)
  fs.writeFileSync(page,html.replace(marker,()=> 'const takes='+JSON.stringify(takes)))
  fs.writeFileSync(manifest,JSON.stringify(cast,null,2)+'\n')
+ fs.writeFileSync(path.join(root,'offline.html'),require('./build.cjs')())
 }
 console.log('Готово',ids.size,'из',lines.size)
 for(const line of cast.lines)if(!line.generation_id)console.log(line.key,line.actor,line.text)
